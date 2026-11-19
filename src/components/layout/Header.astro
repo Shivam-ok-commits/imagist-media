@@ -1,0 +1,63 @@
+---
+import { primaryNav, site, socialLinks } from "../../data/site";
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+---
+
+<header class="site-header" id="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="/">
+      <span class="brand-word">imagist<span class="brand-dot" aria-hidden="true"></span></span>
+      <span class="brand-sub">media</span>
+    </a>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+      <ul class="nav-list">
+        {primaryNav.map((link) => (
+          <li>
+            <a
+              class="nav-link"
+              href={link.href}
+              aria-current={link.href === currentPath ? "page" : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="nav-extra">
+        <p class="nav-extra-label">Start a project</p>
+        <a class="nav-extra-mail" href={`mailto:${site.email}`}>{site.email}</a>
+        <div class="nav-socials" role="group" aria-label="Social media">
+          {socialLinks.map((social) => (
+            <a
+              class="social-link"
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Imagist Media on ${social.label}`}
+            >
+              <svg class="icon" aria-hidden="true"><use href={`#${social.icon}`} /></svg>
+            </a>
+          ))}
+        </div>
+      </div>
+    </nav>
+
+    <a class="btn-outline header-cta" href="/#contact">
+      Let&rsquo;s talk <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+    </a>
+
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      aria-label="Open navigation menu"
+    >
+      <span></span><span></span>
+    </button>
+  </div>
+</header>

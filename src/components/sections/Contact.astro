@@ -1,0 +1,97 @@
+---
+import artBotanical from "../../assets/images/art-botanical.svg?url";
+import { site } from "../../data/site";
+---
+
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="shell">
+    <div class="contact-grid">
+      <div class="contact-lead reveal">
+        <p class="eyebrow"><span class="eyebrow-num">07</span> Contact</p>
+        <h2 class="contact-title" id="contact-title">LET&rsquo;S BUILD SOMETHING GREAT.</h2>
+        <p class="contact-sub">Have a brand to grow or an idea to bring to life? Let&rsquo;s discuss how we can turn your vision into meaningful digital experiences.</p>
+        <a class="btn-outline" href={`mailto:${site.email}`}>Let&rsquo;s work together <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+      </div>
+
+      <figure class="contact-art reveal" style="--d:.08s">
+        <span class="contact-ring" aria-hidden="true"></span>
+        <img src={artBotanical} alt="Circular botanical plate in burgundy, rose and gold" width="600" height="600" loading="lazy" decoding="async" />
+      </figure>
+
+      <div class="contact-links reveal" style="--d:.14s">
+        <a class="contact-link" href={`mailto:${site.email}`}>
+          <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+          <span><small>Email</small><strong>{site.email}</strong></span>
+        </a>
+        <a class="contact-link" href="https://instagram.com/imagist.media" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg>
+          <span><small>Instagram</small><strong>@imagist.media</strong></span>
+        </a>
+        <span class="contact-link contact-link--static">
+          <svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg>
+          <span><small>Location</small><strong>{site.location}</strong></span>
+        </span>
+      </div>
+
+      <div class="contact-seal reveal" style="--d:.2s">
+        <span class="seal-mark-lg" aria-hidden="true">im<span>.</span></span>
+        <p>Designing digital experiences that leave a lasting impact.</p>
+      </div>
+    </div>
+
+    <form class="contact-form reveal" id="contact-form" novalidate>
+      <div class="form-head">
+        <h3>Tell us about the project</h3>
+        <p>We reply within one business day.</p>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="name">Name *</label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="Your full name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@brand.com" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="service">What do you need? *</label>
+        <div class="select-wrap">
+          <select id="service" name="service" required>
+            <option value="" selected disabled>Select a service</option>
+            <option value="Social Media Management">Social Media Management</option>
+            <option value="Content Creation">Content Creation</option>
+            <option value="Graphic Design">Graphic Design</option>
+            <option value="Video Editing">Video Editing</option>
+            <option value="Content Writing">Content Writing</option>
+            <option value="Content Strategy">Content Strategy</option>
+            <option value="Branding &amp; Creative Direction">Branding &amp; Creative Direction</option>
+            <option value="Full-service partnership">Full-service partnership</option>
+          </select>
+          <svg class="icon select-chev" aria-hidden="true"><use href="#i-chev" /></svg>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="message">Project brief *</label>
+        <textarea id="message" name="message" rows="4" placeholder="A little about the brand, the goal and the timeline." required></textarea>
+      </div>
+
+      <div class="honeypot" aria-hidden="true">
+        <label for="company">Company website</label>
+        <input type="text" id="company" name="company" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="form-foot">
+        <button class="btn-solid form-submit" id="form-submit" type="submit">
+          Send the brief
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+        </button>
+        <p class="form-note">Prefer email? Write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </div>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+---
+import { Picture } from "astro:assets";
+import heroImage from "../../assets/images/hero-collage.png";
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <span class="hero-side" aria-hidden="true">Est. 2026 — Working worldwide</span>
+
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">
+        <svg class="icon star" aria-hidden="true"><use href="#i-star" /></svg>
+        Creative &amp; Social Media Agency
+      </p>
+
+      <h1 class="hero-title" id="hero-title">
+        <span class="hero-line" style="--d:.05s">Creative</span>
+        <span class="hero-line" style="--d:.08s">Ideas.</span>
+        <span class="hero-line hero-line--alt" style="--d:.12s"><em>Strategic</em> Execution<span class="hero-dot" aria-hidden="true"></span></span>
+      </h1>
+
+      <p class="hero-lead" style="--d:.2s">We help brands build a stronger digital presence through thoughtful content, compelling visuals, and strategic storytelling.</p>
+
+      <div class="hero-actions" style="--d:.26s">
+        <a class="btn-outline" href="#work">View our work <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+      </div>
+    </div>
+
+    <figure class="hero-plate" style="--d:.1s">
+      <div class="hero-arch">
+        <Picture
+          src={heroImage}
+          alt="Collage portrait of a woman with typewriter, books, letters and pencils bursting from her head on a transparent background"
+          formats={["avif"]}
+          fallbackFormat="webp"
+          widths={[320, 452, 580, 680, 904, 1122]}
+          sizes="(max-width: 760px) min(69vw, 340px), 452px"
+          quality={68}
+          priority
+        />
+      </div>
+      <span class="hero-ring" aria-hidden="true"></span>
+      <svg class="hero-seal" viewBox="0 0 140 140" aria-hidden="true">
+        <defs>
+          <path id="seal-path" d="M70 14a56 56 0 1 1 0 112 56 56 0 0 1 0-112"></path>
+        </defs>
+        <circle cx="70" cy="70" r="69" fill="none" stroke="currentColor" stroke-opacity=".35"></circle>
+        <g class="seal-spin">
+          <text class="seal-text">
+            <textPath href="#seal-path" startOffset="0">IMAGIST MEDIA · CREATIVE STUDIO · IMAGIST MEDIA · CREATIVE STUDIO ·</textPath>
+          </text>
+        </g>
+        <circle cx="70" cy="70" r="27" fill="none" stroke="currentColor" stroke-opacity=".5"></circle>
+        <text x="70" y="77" text-anchor="middle" class="seal-mark">im</text>
+      </svg>
+      <span class="hero-cap">Creative direction<br />and content systems</span>
+    </figure>
+  </div>
+
+  <div class="shell hero-foot">
+    <span class="hero-foot-line" aria-hidden="true"></span>
+    <span class="hero-foot-text">Scroll to explore</span>
+    <span class="hero-foot-index">01 / 06</span>
+  </div>
+</section>

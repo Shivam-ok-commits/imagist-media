@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IMAGIST MEDIA — Food & Hospitality Packages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Parisienne&family=Poppins:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       IMAGIST MEDIA — MINIMALIST EDITORIAL SERVICE BROCHURE (A4)
+       Direct reflection of imagist.media design system:
+       - Deep espresso (--bistre: #241A16)
+       - Subtle mocha cards (--mocha: #34251F)
+       - Muted gold / bronze hairlines & stars (--gold: #C4A882)
+       - Clean Poppins headings + Manrope body
+       - Generous whitespace, razor hairlines, zero visual clutter
+       ============================================================ */
+    :root {
+      --sealbrown: #A98260;
+      --gold: #C4A882;
+      --dun: #E9DFCF;
+      --cadetgray: #C8B9A5;
+      --bistre: #241A16;
+      --bistre-deep: #180804;
+      --mocha: #34251F;
+      --mocha-card: rgba(52, 37, 31, 0.45);
+      --text: #F3E9D8;
+      --text-soft: rgba(243, 233, 216, 0.72);
+      --text-dim: rgba(243, 233, 216, 0.52);
+      --rose: rgba(196, 168, 130, 0.85);
+
+      --line: rgba(196, 168, 130, 0.22);
+      --line-soft: rgba(243, 233, 216, 0.1);
+
+      --display: 'Poppins', -apple-system, sans-serif;
+      --body: 'Manrope', -apple-system, sans-serif;
+      --script: 'Parisienne', cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      background: var(--bistre);
+      color: var(--text);
+      font-family: var(--body);
+      font-weight: 300;
+      font-size: 10pt;
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      position: relative;
+      overflow: hidden;
+      background: var(--bistre);
+      page-break-after: always;
+      page-break-inside: avoid;
+      display: flex;
+      flex-direction: column;
+      padding: 20mm 20mm 16mm 20mm;
+    }
+
+    /* Minimalist running header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 5mm;
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 9mm;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .brand-word {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 13pt;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      color: var(--text);
+      text-transform: lowercase;
+      display: inline-flex;
+      align-items: flex-end;
+    }
+
+    .brand-dot {
+      display: inline-block;
+      width: 3.5px;
+      height: 3.5px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-left: 1.5px;
+      margin-bottom: 1.5px;
+    }
+
+    .brand-sub {
+      font-family: var(--display);
+      font-size: 6.5pt;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+
+    .header-cat {
+      font-size: 7pt;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* Running footer */
+    .footer {
+      margin-top: auto;
+      padding-top: 4.5mm;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7pt;
+      color: var(--text-dim);
+    }
+
+    .footer a {
+      color: var(--rose);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+
+    .footer .index {
+      font-family: var(--display);
+      font-size: 7.5pt;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--text-soft);
+    }
+
+    /* Eyebrow badge matching website */
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 7pt;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 3.5mm;
+    }
+
+    .eyebrow-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 15px;
+      padding-inline: 3px;
+      border: 1px solid var(--line);
+      font-size: 6.5pt;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+    }
+
+    .title {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 22pt;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      margin-bottom: 3.5mm;
+    }
+
+    .title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--rose);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 8.5pt;
+      color: var(--text-soft);
+      line-height: 1.55;
+      max-width: 82%;
+      margin-bottom: 7mm;
+    }
+
+    /* SVG icon utility */
+    .icon {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+
+    .star {
+      color: var(--gold);
+      fill: currentColor;
+      stroke: none;
+      width: 9px;
+      height: 9px;
+      margin-right: 2px;
+    }
+
+    /* ============================================================
+       PAGE 1: COVER
+       ============================================================ */
+    .page-cover {
+      justify-content: space-between;
+    }
+
+    .cover-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 5mm;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .cover-body {
+      margin: auto 0 8mm;
+    }
+
+    .cover-hero-title {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 32pt;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      color: var(--text);
+      margin-bottom: 6mm;
+    }
+
+    .cover-hero-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--rose);
+    }
+
+    .cover-lead {
+      font-size: 10.5pt;
+      color: var(--text-soft);
+      line-height: 1.6;
+      max-width: 135mm;
+      margin-bottom: 10mm;
+    }
+
+    .sectors-eyebrow {
+      font-size: 6.8pt;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 3.5mm;
+    }
+
+    .sectors-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2mm 3mm;
+      max-width: 155mm;
+    }
+
+    .sector-pill {
+      font-size: 7.2pt;
+      color: var(--text-soft);
+      border: 1px solid var(--line-soft);
+      padding: 3px 9px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ============================================================
+       PAGE 2: PACKAGES & DELIVERABLES
+       ============================================================ */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4.5mm;
+      margin-bottom: 6.5mm;
+    }
+
+    .tier-box {
+      border: 1px solid var(--line-soft);
+      padding: 4.5mm 4mm;
+      position: relative;
+      background: var(--mocha-card);
+    }
+
+    .tier-box.is-recommended {
+      border-color: var(--gold);
+      background: rgba(52, 37, 31, 0.7);
+    }
+
+    .tier-tag {
+      position: absolute;
+      top: -2.5mm;
+      right: 3mm;
+      background: var(--gold);
+      color: var(--bistre-deep);
+      font-family: var(--display);
+      font-size: 5.5pt;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 1.5px 6px;
+    }
+
+    .tier-name {
+      font-family: var(--display);
+      font-size: 11pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 1mm;
+    }
+
+    .tier-sub {
+      font-size: 6.8pt;
+      color: var(--text-dim);
+      margin-bottom: 3.5mm;
+    }
+
+    .tier-cost-block {
+      border-top: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+      padding: 3mm 0;
+      margin-bottom: 3.5mm;
+    }
+
+    .cost-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.5mm;
+    }
+
+    .cost-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .cost-lbl {
+      font-size: 6.8pt;
+      color: var(--text-soft);
+    }
+
+    .cost-val {
+      font-family: var(--display);
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--rose);
+    }
+
+    .cost-val.prod {
+      color: var(--text);
+    }
+
+    .cost-val small {
+      font-size: 6pt;
+      font-weight: 400;
+      color: var(--text-dim);
+    }
+
+    .tier-specs {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8mm;
+      font-size: 7.2pt;
+      color: var(--text-soft);
+    }
+
+    .tier-specs li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 0.5px solid rgba(243, 233, 216, 0.05);
+      padding-bottom: 1mm;
+    }
+
+    .tier-specs li strong {
+      font-family: var(--display);
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    /* Minimalist Table */
+    .table-title {
+      font-family: var(--display);
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 2mm;
+    }
+
+    .clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.3pt;
+    }
+
+    .clean-table th, .clean-table td {
+      padding: 2.2mm 2.5mm;
+      text-align: left;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .clean-table th {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 7pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rose);
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .clean-table th.center, .clean-table td.center {
+      text-align: center;
+    }
+
+    .clean-table td.center {
+      font-family: var(--display);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .clean-table td.rec-col {
+      color: var(--gold);
+    }
+
+    /* ============================================================
+       PAGE 3: WITHOUT VS WITH PRODUCTION
+       ============================================================ */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7mm;
+      margin-bottom: 6mm;
+    }
+
+    .compare-column {
+      border-top: 1.5px solid var(--line);
+      padding-top: 4mm;
+    }
+
+    .compare-column.with-prod {
+      border-top-color: var(--gold);
+    }
+
+    .compare-head {
+      margin-bottom: 4mm;
+    }
+
+    .compare-head-title {
+      font-family: var(--display);
+      font-size: 12pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 1mm;
+    }
+
+    .compare-head-sub {
+      font-size: 7pt;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+
+    .compare-note {
+      font-size: 7.2pt;
+      color: var(--text-dim);
+      line-height: 1.45;
+      margin-bottom: 4mm;
+      padding-bottom: 3.5mm;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2.2mm;
+      font-size: 7.3pt;
+      color: var(--text-soft);
+    }
+
+    .clean-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      line-height: 1.4;
+    }
+
+    .clean-list li .bullet {
+      color: var(--gold);
+      font-size: 6pt;
+    }
+
+    .clean-list li strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .minimal-note-box {
+      border-left: 2px solid var(--gold);
+      padding: 3mm 4mm;
+      background: var(--mocha-card);
+      font-size: 7.3pt;
+      color: var(--text-soft);
+      line-height: 1.45;
+    }
+
+    /* ============================================================
+       PAGE 4: SHOOTS & PAID ADS
+       ============================================================ */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7mm;
+      margin-bottom: 6mm;
+    }
+
+    .spec-block {
+      border-top: 1.5px solid var(--line);
+      padding-top: 4mm;
+    }
+
+    .spec-title {
+      font-family: var(--display);
+      font-size: 11pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 2mm;
+    }
+
+    .spec-desc {
+      font-size: 7.2pt;
+      color: var(--text-dim);
+      line-height: 1.45;
+      margin-bottom: 4mm;
+    }
+
+    .stat-row-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3mm;
+      margin-bottom: 4mm;
+    }
+
+    .stat-card {
+      border: 1px solid var(--line-soft);
+      padding: 3mm 2.5mm;
+      text-align: center;
+      background: var(--mocha-card);
+    }
+
+    .stat-num {
+      font-family: var(--display);
+      font-size: 14pt;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 1mm;
+    }
+
+    .stat-lbl {
+      font-size: 6pt;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .ads-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.2pt;
+      margin-bottom: 3.5mm;
+    }
+
+    .ads-matrix th, .ads-matrix td {
+      padding: 2.2mm 2.5mm;
+      border-bottom: 1px solid var(--line-soft);
+      text-align: left;
+    }
+
+    .ads-matrix th {
+      font-family: var(--display);
+      font-size: 6.8pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--rose);
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .tag-included {
+      font-family: var(--display);
+      font-size: 6.5pt;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .tag-extra {
+      font-size: 6.5pt;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .disclaimer-text {
+      font-size: 6.8pt;
+      color: var(--text-dim);
+      line-height: 1.45;
+      border-left: 1.5px solid var(--line);
+      padding-left: 3mm;
+    }
+
+    .influencer-section {
+      border-top: 1.5px solid var(--line);
+      padding-top: 4mm;
+    }
+
+    /* ============================================================
+       PAGE 5: WORKFLOW & TERMS
+       ============================================================ */
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3mm;
+      margin-bottom: 6mm;
+      border-top: 1.5px solid var(--line);
+      padding-top: 4mm;
+    }
+
+    .step-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-num {
+      font-family: var(--display);
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      margin-bottom: 1.5mm;
+    }
+
+    .step-name {
+      font-family: var(--display);
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5mm;
+    }
+
+    .step-desc {
+      font-size: 6.6pt;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .terms-section {
+      border-top: 1px solid var(--line-soft);
+      padding-top: 4mm;
+      margin-bottom: 6mm;
+    }
+
+    .terms-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5mm 6mm;
+      list-style: none;
+    }
+
+    .terms-columns li {
+      font-size: 6.7pt;
+      color: var(--text-dim);
+      line-height: 1.4;
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+
+    .terms-columns li .t-dot {
+      color: var(--gold);
+      font-size: 5pt;
+    }
+
+    .terms-columns li strong {
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .closing-block {
+      border-top: 1.5px solid var(--line);
+      padding-top: 5mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .closing-copy h3 {
+      font-family: var(--display);
+      font-size: 13pt;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 1mm;
+    }
+
+    .closing-copy h3 em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--rose);
+    }
+
+    .closing-copy p {
+      font-size: 7.2pt;
+      color: var(--text-dim);
+    }
+
+    .closing-contact {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1.5mm;
+      font-size: 7.5pt;
+      color: var(--text);
+    }
+
+    .closing-contact a {
+      color: var(--rose);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       PAGE 1: COVER
+       ============================================================ -->
+  <div class="page page-cover">
+    <div class="cover-header">
+      <div class="brand">
+        <span class="brand-word">imagist<span class="brand-dot"></span></span>
+        <span class="brand-sub">media</span>
+      </div>
+      <div class="header-cat">Food &amp; Hospitality Division</div>
+    </div>
+
+    <div class="cover-body">
+      <div class="eyebrow">
+        <svg class="icon star" viewBox="0 0 24 24"><path d="M12 1.6c.5 6 4.4 9.9 10.4 10.4-6 .5-9.9 4.4-10.4 10.4-.5-6-4.4-9.9-10.4-10.4C7.6 11.5 11.5 7.6 12 1.6Z"/></svg>
+        Service Packages • 2026 / 2027
+      </div>
+
+      <h1 class="cover-hero-title">
+        Creative Ideas.<br />
+        <em>Strategic</em> Execution<span style="color:var(--gold);">.</span>
+      </h1>
+
+      <p class="cover-lead">
+        A dedicated social media management and cinematic production system designed for premier dining, beverage, and hospitality spaces.
+      </p>
+
+      <div class="sectors-eyebrow">Client Roster &amp; Target Sectors</div>
+      <div class="sectors-list">
+        <span class="sector-pill">Cafés</span>
+        <span class="sector-pill">Restaurants</span>
+        <span class="sector-pill">Resorts</span>
+        <span class="sector-pill">Catering Services</span>
+        <span class="sector-pill">Sweet Shops</span>
+        <span class="sector-pill">Bakeries</span>
+        <span class="sector-pill">Lounges</span>
+        <span class="sector-pill">Clubs</span>
+        <span class="sector-pill">Banquet Halls</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Imagist Media — Confidential Service Guide</span>
+      <span class="index">01 / 05</span>
+      <a href="https://imagist.media">imagist.media</a>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PAGE 2: MONTHLY PRICING & DELIVERABLES
+       ============================================================ -->
+  <div class="page">
+    <div class="header">
+      <div class="brand">
+        <span class="brand-word">imagist<span class="brand-dot"></span></span>
+        <span class="brand-sub">media</span>
+      </div>
+      <div class="header-cat">Monthly Packages</div>
+    </div>
+
+    <div class="eyebrow">
+      <span class="eyebrow-num">01</span>
+      Pricing &amp; Retainers
+    </div>
+
+    <h2 class="title">Monthly <em>Packages</em></h2>
+    <p class="subtitle">Six tailored engagement tiers structured around production scope and publishing frequency. All rates are monthly retainers.</p>
+
+    <!-- 3 Tier Cards -->
+    <div class="pricing-grid">
+      <!-- Standard -->
+      <div class="tier-box">
+        <div class="tier-name">Standard</div>
+        <div class="tier-sub">Essential brand consistency</div>
+
+        <div class="tier-cost-block">
+          <div class="cost-row">
+            <span class="cost-lbl">Without Production</span>
+            <span class="cost-val">₹12,999 <small>/mo</small></span>
+          </div>
+          <div class="cost-row">
+            <span class="cost-lbl">With Production</span>
+            <span class="cost-val prod">₹19,999 <small>/mo</small></span>
+          </div>
+        </div>
+
+        <ul class="tier-specs">
+          <li><span>Reels</span> <strong>13</strong></li>
+          <li><span>Carousels / Statics</span> <strong>6</strong></li>
+          <li><span>Stories</span> <strong>Planned</strong></li>
+          <li><span>Special Promotions</span> <strong>3</strong></li>
+          <li><span>Influencer Outreach</span> <strong>2 Collabs</strong></li>
+          <li><span>Performance Report</span> <strong>Included</strong></li>
+        </ul>
+      </div>
+
+      <!-- Recommended -->
+      <div class="tier-box is-recommended">
+        <div class="tier-tag">Recommended</div>
+        <div class="tier-name">Recommended</div>
+        <div class="tier-sub">Accelerated hospitality growth</div>
+
+        <div class="tier-cost-block">
+          <div class="cost-row">
+            <span class="cost-lbl">Without Production</span>
+            <span class="cost-val">₹19,999 <small>/mo</small></span>
+          </div>
+          <div class="cost-row">
+            <span class="cost-lbl">With Production</span>
+            <span class="cost-val prod" style="color:var(--gold);">₹25,000 <small>/mo</small></span>
+          </div>
+        </div>
+
+        <ul class="tier-specs">
+          <li><span>Reels</span> <strong>16</strong></li>
+          <li><span>Carousels / Statics</span> <strong>8</strong></li>
+          <li><span>Stories</span> <strong>Planned</strong></li>
+          <li><span>Special Promotions</span> <strong>5</strong></li>
+          <li><span>Influencer Outreach</span> <strong>3 Collabs</strong></li>
+          <li><span>Performance Report</span> <strong>Included</strong></li>
+        </ul>
+      </div>
+
+      <!-- Premium -->
+      <div class="tier-box">
+        <div class="tier-name">Premium</div>
+        <div class="tier-sub">Dominant digital presence</div>
+
+        <div class="tier-cost-block">
+          <div class="cost-row">
+            <span class="cost-lbl">Without Production</span>
+            <span class="cost-val">₹25,999 <small>/mo</small></span>
+          </div>
+          <div class="cost-row">
+            <span class="cost-lbl">With Production</span>
+            <span class="cost-val prod">₹30,000 <small>/mo</small></span>
+          </div>
+        </div>
+
+        <ul class="tier-specs">
+          <li><span>Reels</span> <strong>20</strong></li>
+          <li><span>Carousels / Statics</span> <strong>12</strong></li>
+          <li><span>Stories</span> <strong>Planned</strong></li>
+          <li><span>Special Promotions</span> <strong>8</strong></li>
+          <li><span>Influencer Outreach</span> <strong>4 Collabs</strong></li>
+          <li><span>Performance Report</span> <strong>Included</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Clean Deliverables Table -->
+    <div class="table-title">Deliverables Matrix</div>
+    <table class="clean-table">
+      <thead>
+        <tr>
+          <th>Deliverable</th>
+          <th class="center" style="width:22%;">Standard</th>
+          <th class="center" style="width:24%;">Recommended</th>
+          <th class="center" style="width:22%;">Premium</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Reels (Short-form video)</td>
+          <td class="center">13</td>
+          <td class="center rec-col">16</td>
+          <td class="center">20</td>
+        </tr>
+        <tr>
+          <td>Static Posts / Carousels</td>
+          <td class="center">6</td>
+          <td class="center rec-col">8</td>
+          <td class="center">12</td>
+        </tr>
+        <tr>
+          <td>Daily Story Strategy</td>
+          <td class="center">Planned</td>
+          <td class="center rec-col">Planned</td>
+          <td class="center">Planned</td>
+        </tr>
+        <tr>
+          <td>Special-Offer Promotions</td>
+          <td class="center">3</td>
+          <td class="center rec-col">5</td>
+          <td class="center">8</td>
+        </tr>
+        <tr>
+          <td>Influencer Coordination</td>
+          <td class="center">2</td>
+          <td class="center rec-col">3</td>
+          <td class="center">4</td>
+        </tr>
+        <tr>
+          <td>Monthly Performance Report</td>
+          <td class="center">Included</td>
+          <td class="center rec-col">Included</td>
+          <td class="center">Included</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="footer">
+      <span>Imagist Media — Packages &amp; Deliverables</span>
+      <span class="index">02 / 05</span>
+      <a href="https://imagist.media">imagist.media</a>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PAGE 3: WITHOUT VS WITH PRODUCTION
+       ============================================================ -->
+  <div class="page">
+    <div class="header">
+      <div class="brand">
+        <span class="brand-word">imagist<span class="brand-dot"></span></span>
+        <span class="brand-sub">media</span>
+      </div>
+      <div class="header-cat">Scope Comparison</div>
+    </div>
+
+    <div class="eyebrow">
+      <span class="eyebrow-num">02</span>
+      Production Scope
+    </div>
+
+    <h2 class="title">Without <em>vs</em> With Production</h2>
+    <p class="subtitle">Select between remote post-production powered by your in-house footage, or complete on-location production directed by our cinema crew.</p>
+
+    <div class="compare-grid">
+      <!-- Without Production -->
+      <div class="compare-column">
+        <div class="compare-head">
+          <div class="compare-head-title">Without Production</div>
+          <div class="compare-head-sub">Post-Production &amp; Strategy</div>
+        </div>
+        <p class="compare-note">The client supplies raw photos and video footage. IMAGIST MEDIA executes full post-production, strategy, and publishing.</p>
+
+        <ul class="clean-list">
+          <li><span class="bullet">✦</span> <span><strong>Reel Editing:</strong> Pacing, cuts, transitions &amp; sound architecture</span></li>
+          <li><span class="bullet">✦</span> <span><strong>Colour Grading &amp; Sound:</strong> Culinary tone balancing and audio mix</span></li>
+          <li><span class="bullet">✦</span> <span><strong>Graphic Design &amp; Carousels:</strong> Editorial layouts and menu cards</span></li>
+          <li><span class="bullet">✦</span> <span><strong>Promotional Creatives:</strong> Event and special-offer posters</span></li>
+          <li><span class="bullet">✦</span> <span><strong>Content Strategy:</strong> 30-day proactive content calendar</span></li>
+          <li><span class="bullet">✦</span> <span><strong>Copywriting:</strong> Captions and targeted discovery hashtags</span></li>
+          <li><span class="bullet">✦</span> <span><strong>Publishing:</strong> Scheduled at peak hospitality engagement hours</span></li>
+          <li><span class="bullet">✦</span> <span><strong>Account Management:</strong> Profile health and day-to-day oversight</span></li>
+          <li><span class="bullet">✦</span> <span><strong>Monthly Report:</strong> Transparent analytics and review</span></li>
+        </ul>
+      </div>
+
+      <!-- With Production -->
+      <div class="compare-column with-prod">
+        <div class="compare-head">
+          <div class="compare-head-title">With Production</div>
+          <div class="compare-head-sub" style="color:var(--gold);">Turnkey On-Location Service</div>
+        </div>
+        <p class="compare-note">Everything in Without Production, plus our on-location crew handling professional photography, videography, and creative direction.</p>
+
+        <ul class="clean-list">
+          <li><span class="bullet" style="color:var(--gold);">★</span> <span><strong>Professional Photography:</strong> Macro, textural, and plated shots</span></li>
+          <li><span class="bullet" style="color:var(--gold);">★</span> <span><strong>Cinematic Videography:</strong> Slow pours, 4K motion, culinary angles</span></li>
+          <li><span class="bullet" style="color:var(--gold);">★</span> <span><strong>Food &amp; Beverage Shoots:</strong> Hero dishes and signature cocktails</span></li>
+          <li><span class="bullet" style="color:var(--gold);">★</span> <span><strong>Signature Dish Showcases:</strong> High-impact plating highlights</span></li>
+          <li><span class="bullet" style="color:var(--gold);">★</span> <span><strong>Kitchen Prep &amp; BTS:</strong> Chef craft and behind-the-scenes stories</span></li>
+          <li><span class="bullet" style="color:var(--gold);">★</span> <span><strong>Interior &amp; Ambience:</strong> Lighting, seating, decor, and atmosphere</span></li>
+          <li><span class="bullet" style="color:var(--gold);">★</span> <span><strong>Staff &amp; Guest Experience:</strong> Hospitalian warmth and customer energy</span></li>
+          <li><span class="bullet" style="color:var(--gold);">★</span> <span><strong>Creative Direction:</strong> Concept moodboards and shot planning</span></li>
+          <li><span class="bullet" style="color:var(--gold);">★</span> <span><strong>Editing &amp; Post-Production:</strong> Complete delivery pipeline</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="minimal-note-box">
+      <strong>Flexible Upgrades:</strong> Retainers can transition between Without Production and With Production at any monthly billing interval. Extra single-day shoots can also be scheduled on request.
+    </div>
+
+    <div class="footer">
+      <span>Imagist Media — Scope Comparison</span>
+      <span class="index">03 / 05</span>
+      <a href="https://imagist.media">imagist.media</a>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PAGE 4: SHOOTS & PAID ADS
+       ============================================================ -->
+  <div class="page">
+    <div class="header">
+      <div class="brand">
+        <span class="brand-word">imagist<span class="brand-dot"></span></span>
+        <span class="brand-sub">media</span>
+      </div>
+      <div class="header-cat">Shoots &amp; Advertising</div>
+    </div>
+
+    <div class="eyebrow">
+      <span class="eyebrow-num">03</span>
+      Production &amp; Ads
+    </div>
+
+    <h2 class="title">Shoots <em>&amp;</em> Paid Amplification</h2>
+    <p class="subtitle">Precise allocation guidelines for on-site media production, paid customer acquisition funnels, and creator collaborations.</p>
+
+    <div class="specs-grid">
+      <!-- Shoots -->
+      <div class="spec-block">
+        <div class="spec-title">Monthly Shoot Allocation</div>
+        <p class="spec-desc">On-location sessions included with <strong>With Production</strong> retainers. Shoot duration is aligned with monthly deliverable volume.</p>
+
+        <div class="stat-row-grid">
+          <div class="stat-card">
+            <div class="stat-num">3</div>
+            <div class="stat-lbl">Standard</div>
+          </div>
+          <div class="stat-card" style="border-color:var(--gold);">
+            <div class="stat-num">6</div>
+            <div class="stat-lbl">Recommended</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">8–10</div>
+            <div class="stat-lbl">Premium</div>
+          </div>
+        </div>
+
+        <p class="disclaimer-text">
+          Sessions are planned in advance around menu changes, promotions, and dining events.
+        </p>
+      </div>
+
+      <!-- Paid Ads -->
+      <div class="spec-block">
+        <div class="spec-title">Paid Advertising Management</div>
+        <p class="spec-desc">Targeted ad campaign setup, A/B testing, and local conversion tracking on Meta and Google networks.</p>
+
+        <table class="ads-matrix">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Standard</th>
+              <th>Recommended</th>
+              <th>Premium</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Meta Ads (IG &amp; FB)</td>
+              <td><span class="tag-extra">Chargeable</span></td>
+              <td><span class="tag-included">Included</span></td>
+              <td><span class="tag-included">Included</span></td>
+            </tr>
+            <tr>
+              <td>Google Ads (Search &amp; Maps)</td>
+              <td><span class="tag-extra">Chargeable</span></td>
+              <td><span class="tag-included">Included</span></td>
+              <td><span class="tag-included">Included</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="disclaimer-text">
+          <strong>Note on Ad Spend:</strong> Agency management fees are included in Recommended and Premium tiers. Ad spend is billed directly to the client's ad accounts.
+        </p>
+      </div>
+    </div>
+
+    <!-- Influencers -->
+    <div class="influencer-section">
+      <div class="spec-title">Influencer &amp; Blogger Collaborations</div>
+      <p class="spec-desc" style="max-width:85%;">
+        IMAGIST MEDIA handles creator sourcing, vetting, outreach, and briefing to generate organic word-of-mouth and localized social proof.
+      </p>
+
+      <div class="stat-row-grid" style="grid-template-columns: repeat(3, 1fr); max-width: 140mm; margin-bottom: 3.5mm;">
+        <div class="stat-card">
+          <div class="stat-num">2</div>
+          <div class="stat-lbl">Standard Collabs</div>
+        </div>
+        <div class="stat-card" style="border-color:var(--gold);">
+          <div class="stat-num">3</div>
+          <div class="stat-lbl">Recommended Collabs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4</div>
+          <div class="stat-lbl">Premium Collabs</div>
+        </div>
+      </div>
+
+      <p class="disclaimer-text">
+        Influencer appearance fees, complimentary food/tasting costs, and travel expenses are paid separately by the client.
+      </p>
+    </div>
+
+    <div class="footer">
+      <span>Imagist Media — Shoots &amp; Advertising</span>
+      <span class="index">04 / 05</span>
+      <a href="https://imagist.media">imagist.media</a>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PAGE 5: WORKFLOW, TERMS & CLOSING
+       ============================================================ -->
+  <div class="page">
+    <div class="header">
+      <div class="brand">
+        <span class="brand-word">imagist<span class="brand-dot"></span></span>
+        <span class="brand-sub">media</span>
+      </div>
+      <div class="header-cat">Process &amp; Policies</div>
+    </div>
+
+    <div class="eyebrow">
+      <span class="eyebrow-num">04</span>
+      Workflow &amp; Terms
+    </div>
+
+    <h2 class="title">Our Approach <em>&amp;</em> Terms</h2>
+    <p class="subtitle">A structured 5-stage deployment rhythm paired with clear commercial terms for mutual clarity and focus.</p>
+
+    <!-- 5 Steps -->
+    <div class="steps-row">
+      <div class="step-item">
+        <div class="step-num">01</div>
+        <div class="step-name">Strategy</div>
+        <div class="step-desc">Monthly content calendar, theme mapping &amp; promo planning.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">02</div>
+        <div class="step-name">Production</div>
+        <div class="step-desc">On-location filming or collection of raw client assets.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">03</div>
+        <div class="step-name">Refinement</div>
+        <div class="step-desc">Editing, colour grading, graphic design &amp; approval.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">04</div>
+        <div class="step-name">Publishing</div>
+        <div class="step-desc">Scheduled distribution at high-traffic dining times.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">05</div>
+        <div class="step-name">Reporting</div>
+        <div class="step-desc">Data reporting, metric audit &amp; strategy iteration.</div>
+      </div>
+    </div>
+
+    <!-- Commercial Terms -->
+    <div class="terms-section">
+      <div class="table-title" style="margin-bottom:3mm;">Commercial Policies</div>
+      <ul class="terms-columns">
+        <li>
+          <span class="t-dot">✦</span>
+          <span><strong>Advance Payment:</strong> Invoiced and payable monthly in advance.</span>
+        </li>
+        <li>
+          <span class="t-dot">✦</span>
+          <span><strong>Engagement Term:</strong> Initial 3-month commitment.</span>
+        </li>
+        <li>
+          <span class="t-dot">✦</span>
+          <span><strong>Revision Policy:</strong> Up to two reasonable revision rounds per creative.</span>
+        </li>
+        <li>
+          <span class="t-dot">✦</span>
+          <span><strong>Additional Shoots:</strong> Extra shoot sessions and locations billed separately.</span>
+        </li>
+        <li>
+          <span class="t-dot">✦</span>
+          <span><strong>Outstation Travel:</strong> Travel, transport &amp; stay billed at actuals.</span>
+        </li>
+        <li>
+          <span class="t-dot">✦</span>
+          <span><strong>Client Inputs:</strong> Prompt menus, offer updates &amp; timely approvals.</span>
+        </li>
+        <li>
+          <span class="t-dot">✦</span>
+          <span><strong>Performance Scope:</strong> No guaranteed reach, follower growth, or bookings.</span>
+        </li>
+        <li>
+          <span class="t-dot">✦</span>
+          <span><strong>Taxes &amp; Extras:</strong> GST additional. Specialized props/actors billed separately.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Minimal Closing Block -->
+    <div class="closing-block">
+      <div class="closing-copy">
+        <h3>Let’s build something <em>memorable.</em></h3>
+        <p>Elevate your hospitality brand with deliberate storytelling and content systems.</p>
+      </div>
+
+      <div class="closing-contact">
+        <a href="mailto:hello@imagist.media">hello@imagist.media</a>
+        <span>imagist.media</span>
+        <span style="color:var(--text-dim);">@imagist.media</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Imagist Media — Approach &amp; Terms</span>
+      <span class="index">05 / 05</span>
+      <a href="https://imagist.media">imagist.media</a>
+    </div>
+  </div>
+
+</body>
+</html>

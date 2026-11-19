@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SEO Audit - Partap World School</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.4pt; line-height: 1.48; color: #101828;
+    background: #FFFFFF;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .sheet {
+    width: 100%; min-height: 265mm; padding: 0 14mm;
+    position: relative; break-after: page; page-break-after: always;
+  }
+  .sheet.last { break-after: auto; page-break-after: auto; }
+  .page-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    border-bottom: 1px solid #E4E7EC; padding-bottom: 2.6mm; margin-bottom: 8mm;
+  }
+  .brandline { font-size: 6.9pt; letter-spacing: 0.15em; text-transform: uppercase; color: #667085; font-weight: 600; }
+  .brandline b { color: #101828; }
+  .page-head .date { font-size: 6.9pt; letter-spacing: 0.12em; text-transform: uppercase; color: #98A2B3; }
+  .eyebrow {
+    font-size: 6.9pt; letter-spacing: 0.17em; text-transform: uppercase;
+    color: #E4572E; font-weight: 700; margin: 0 0 2mm;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21pt; line-height: 1.1; letter-spacing: -0.012em;
+    font-weight: 400; margin: 0 0 3.2mm; color: #101828;
+  }
+  .lead { font-size: 10.9pt; line-height: 1.46; color: #344054; margin: 0 0 5.5mm; max-width: 172mm; }
+  p { margin: 0 0 2.8mm; }
+  .muted { color: #667085; }
+  .small { font-size: 8pt; line-height: 1.45; }
+  .tiny { font-size: 7.1pt; line-height: 1.4; }
+  .grid { display: grid; gap: 3.5mm; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card {
+    border: 1px solid #E4E7EC; border-radius: 2.8mm; padding: 4.2mm;
+    background: #FFFFFF; break-inside: avoid;
+  }
+  .card.soft { background: #F9FAFB; }
+  .card.critical { border-left: 2.8mm solid #D92D20; }
+  .card.high { border-left: 2.8mm solid #F79009; }
+  .card.medium { border-left: 2.8mm solid #FEC84B; }
+  .card.good { border-left: 2.8mm solid #0E7C66; }
+  .card h3 { font-size: 10pt; line-height: 1.28; margin: 0 0 1.8mm; }
+  .card p { font-size: 8.7pt; line-height: 1.44; margin: 0 0 1.8mm; }
+  .card p:last-child { margin-bottom: 0; }
+  .card .label {
+    font-size: 6.5pt; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #98A2B3; font-weight: 700; margin-bottom: 1.2mm;
+  }
+  .card .meta { font-size: 7.4pt; color: #667085; margin-top: 1.8mm; }
+  .badge {
+    display: inline-block; font-size: 6.4pt; font-weight: 700; letter-spacing: 0.07em;
+    text-transform: uppercase; padding: 0.9mm 1.8mm; border-radius: 1mm;
+  }
+  .b-critical { background: #FEF3F2; color: #B42318; border: 1px solid #FDA29B; }
+  .b-high { background: #FEF4E6; color: #B54708; border: 1px solid #FEC84B; }
+  .b-medium { background: #FFFAEB; color: #93370D; border: 1px solid #FEDF89; }
+  .b-good { background: #E7F5F1; color: #0E7C66; border: 1px solid #A6E9D8; }
+  .b-blue { background: #EFF6FF; color: #175CD3; border: 1px solid #B2DDFF; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.8mm; margin: 0 0 6mm; }
+  .kpi { border: 1px solid #E4E7EC; border-radius: 2.4mm; padding: 3.2mm 3.6mm; background: #FFFFFF; }
+  .kpi b { display: block; font-family: Georgia, serif; font-size: 21pt; font-weight: 400; line-height: 1; color: #101828; }
+  .kpi span { display: block; font-size: 7.2pt; line-height: 1.35; color: #667085; margin-top: 1.6mm; }
+  .kpi .flag { font-size: 6.2pt; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: #B42318; margin-bottom: 1mm; }
+  .priority-list { display: grid; gap: 0; margin: 0 0 5mm; }
+  .priority {
+    display: grid; grid-template-columns: 9mm 1fr; gap: 3mm;
+    border-bottom: 1px solid #EAECF0; padding: 2.4mm 0;
+  }
+  .priority:first-child { padding-top: 0; }
+  .priority .no { font-family: Georgia, serif; font-size: 14pt; line-height: 1; color: #E4572E; }
+  .priority h3 { font-size: 9.4pt; margin: 0 0 0.7mm; line-height: 1.3; }
+  .priority p { font-size: 8.1pt; margin: 0; color: #475467; line-height: 1.4; }
+  .callout {
+    border: 1px solid #E4E7EC; border-left: 2.8mm solid #E4572E;
+    background: #F9FAFB; padding: 3.4mm 4mm; border-radius: 2mm;
+    font-size: 8.7pt; line-height: 1.45;
+  }
+  .callout.green { border-left-color: #0E7C66; background: #F0FAF7; }
+  .callout strong { color: #101828; }
+  .callout .label {
+    display: block; font-size: 6.4pt; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #0E7C66; font-weight: 700; margin-bottom: 1.4mm;
+  }
+  .legend { display: flex; gap: 3mm; align-items: center; flex-wrap: wrap; font-size: 7.2pt; color: #667085; }
+  .legend .badge { margin-right: 1mm; }
+  .bar-row { display: grid; grid-template-columns: 38mm 1fr 25mm; gap: 3mm; align-items: center; margin-bottom: 2.4mm; }
+  .bar-label { font-size: 8pt; color: #344054; line-height: 1.25; }
+  .bar-track { height: 4.4mm; background: #F2F4F7; border-radius: 2mm; position: relative; overflow: hidden; }
+  .bar-fill { height: 100%; background: #D92D20; border-radius: 2mm; }
+  .bar-fill.amber { background: #F79009; }
+  .bar-fill.green { background: #0E7C66; }
+  .bar-target { position: absolute; top: -1mm; bottom: -1mm; width: 0.6mm; background: #101828; }
+  .bar-val { font-size: 8pt; font-weight: 700; text-align: right; color: #101828; }
+  .bar-note { font-size: 7.1pt; color: #667085; margin: 0 0 4mm 41mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 7.8pt; line-height: 1.36; }
+  th {
+    text-align: left; font-size: 6.4pt; text-transform: uppercase; letter-spacing: 0.09em;
+    color: #667085; background: #F9FAFB; border-bottom: 1px solid #E4E7EC; padding: 2mm 2.3mm;
+  }
+  td { border-bottom: 1px solid #EAECF0; padding: 2mm 2.3mm; vertical-align: top; }
+  tr:nth-child(even) td { background: #FCFCFD; }
+  td.bad { color: #B42318; font-weight: 600; }
+  td.warn { color: #B54708; font-weight: 600; }
+  td.good { color: #0E7C66; font-weight: 600; }
+  td.path { font-family: Consolas, "Courier New", monospace; font-size: 7.1pt; color: #344054; word-break: break-word; }
+  .shot-wrap { border: 1px solid #E4E7EC; border-radius: 2.8mm; overflow: hidden; background: #F2F4F7; }
+  .shot-wrap img { display: block; width: 100%; height: 109mm; object-fit: cover; object-position: top; }
+  .shot-mobile { border: 1px solid #E4E7EC; border-radius: 2.2mm; overflow: hidden; background: #F2F4F7; }
+  .shot-mobile img { display: block; width: 100%; }
+  .caption { font-size: 6.9pt; color: #667085; margin-top: 1.6mm; }
+  .fact-list { margin: 0; padding: 0; list-style: none; }
+  .fact-list li { font-size: 8.2pt; line-height: 1.45; padding: 1.5mm 0; border-bottom: 1px solid #EAECF0; }
+  .fact-list li:last-child { border-bottom: 0; }
+  .fact-list b { font-weight: 600; }
+  .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.4mm; }
+  .strip .item { border: 1px solid #E4E7EC; border-radius: 2mm; padding: 2.6mm; background: #F9FAFB; }
+  .strip .item b { display: block; font-family: Georgia, serif; font-size: 14pt; font-weight: 400; line-height: 1; }
+  .strip .item span { display: block; font-size: 6.6pt; color: #667085; line-height: 1.35; margin-top: 1.2mm; }
+  .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.2mm; }
+  .phase { border: 1px solid #E4E7EC; border-radius: 2.8mm; padding: 3.6mm; background: #FFFFFF; break-inside: avoid; }
+  .phase .when { font-size: 6.5pt; letter-spacing: 0.13em; text-transform: uppercase; color: #E4572E; font-weight: 700; }
+  .phase h3 { font-family: Georgia, serif; font-size: 12.4pt; font-weight: 400; margin: 1.4mm 0 2.6mm; line-height: 1.15; }
+  .phase ul { margin: 0; padding-left: 3.6mm; }
+  .phase li { font-size: 7.7pt; line-height: 1.4; margin-bottom: 1.7mm; }
+  .phase li:last-child { margin-bottom: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.8mm; margin-top: 2mm; }
+  .tag {
+    font-size: 7.1pt; border: 1px solid #D0D5DD; border-radius: 10mm;
+    padding: 1.3mm 2.8mm; color: #344054; background: #FFFFFF;
+  }
+  .gantt { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 1.5mm; }
+  .gantt th { font-size: 5.9pt; text-align: center; padding: 1.1mm 0; background: #F9FAFB; color: #667085; border-bottom: 1px solid #E4E7EC; font-weight: 600; }
+  .gantt th.task-h { text-align: left; width: 40mm; padding-left: 2mm; }
+  .gantt td { height: 4.8mm; padding: 0; border-bottom: 1px solid #F2F4F7; background: #FFFFFF; }
+  .gantt td.task { font-size: 7.1pt; color: #344054; padding-left: 2mm; border-bottom: 1px solid #EAECF0; }
+  .gantt td.on { background: #E4572E; border-bottom: 1px solid #FFFFFF; }
+  .gantt td.on.blue { background: #175CD3; }
+  .gantt td.on.teal { background: #0E7C66; }
+  .gantt td.on.amber { background: #F79009; }
+  .gantt td.on.grey { background: #98A2B3; }
+  .gantt-legend { display: flex; gap: 4mm; align-items: center; font-size: 6.7pt; color: #667085; margin-top: 1.4mm; }
+  .gantt-legend i { display: inline-block; width: 2mm; height: 2mm; border-radius: 0.6mm; margin-right: 1mm; vertical-align: -0.2mm; }
+  .dark-panel {
+    background: #0A111F; color: #FFFFFF; border-radius: 3mm;
+    padding: 6mm 7mm; position: relative; overflow: hidden; break-inside: avoid;
+  }
+  .dark-panel::after {
+    content: ""; position: absolute; width: 70mm; height: 70mm; border-radius: 50%;
+    right: -20mm; top: -24mm; background: radial-gradient(circle, rgba(228,87,46,0.42), transparent 65%);
+  }
+  .dark-panel .kicker { font-size: 6.5pt; letter-spacing: 0.16em; text-transform: uppercase; color: #FF8A5B; font-weight: 700; }
+  .dark-panel h3 { font-family: Georgia, serif; font-size: 18pt; font-weight: 400; line-height: 1.15; margin: 2mm 0 2.6mm; max-width: 135mm; }
+  .dark-panel p { font-size: 8.4pt; color: rgba(255,255,255,0.68); max-width: 140mm; margin: 0; }
+  .code {
+    font-family: Consolas, "Courier New", monospace; font-size: 6.8pt; line-height: 1.42;
+    background: #0A111F; color: #D7DEE8; border-radius: 2mm; padding: 3mm 3.6mm;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .code .k { color: #FF9B73; }
+  .code .s { color: #9BE3CD; }
+  .checklist { margin: 0; padding: 0; list-style: none; }
+  .checklist li { font-size: 8.1pt; line-height: 1.4; padding: 1.4mm 0; border-bottom: 1px solid #EAECF0; }
+  .checklist li:last-child { border-bottom: 0; }
+  .checklist b { font-weight: 600; }
+  .split-list { columns: 2; column-gap: 7mm; margin: 0; padding-left: 3.6mm; }
+  .split-list li { font-size: 7.8pt; line-height: 1.4; margin-bottom: 1.4mm; break-inside: avoid; }
+  .footnote { font-size: 7pt; color: #98A2B3; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <section class="sheet">
+    <div class="page-head">
+      <div class="brandline"><b>Partap World School</b> &middot; SEO audit</div>
+      <div class="date">October 2026</div>
+    </div>
+
+    <div class="eyebrow">01 &middot; Executive summary</div>
+    <h2>A strong school with a leaking search funnel.</h2>
+    <p class="lead">
+      Partap World School has a real-world proposition most schools would envy: a CBSE day-boarding
+      and residential campus in Pathankot, 1,500+ students, and a deep content archive. The website,
+      however, is losing search value at the exact moments parents are deciding.
+    </p>
+    <p class="lead" style="font-size:9.3pt;color:#475467;">
+      The site is live, HTTPS-secure and correctly canonicalized. But 77% of the URLs in its sitemap
+      are WordPress media attachments, analytics stopped collecting in 2023, 15 of the 17 pages sampled
+      have no meta description, and the hero image is loaded through JavaScript. These are configuration
+      and content problems, not a reason to rebuild the site.
+    </p>
+
+    <div class="kpis">
+      <div class="kpi"><div class="flag">Indexation</div><b>76.7%</b><span>Sitemap URLs that are media attachments, not pages</span></div>
+      <div class="kpi"><div class="flag">On-page</div><b>15/17</b><span>Sampled pages with no meta description</span></div>
+      <div class="kpi"><div class="flag">Speed</div><b>2.05s</b><span>Measured time to first byte; target is under 0.8s</span></div>
+      <div class="kpi"><div class="flag">Weight</div><b>40+</b><span>External scripts loaded on the homepage</span></div>
+    </div>
+
+    <div class="eyebrow" style="margin-top:1mm;">Top five priorities</div>
+    <div class="priority-list">
+      <div class="priority">
+        <div class="no">1</div>
+        <div><h3>Clean the index before adding anything new</h3><p>Redirect 1,096 attachment pages to their parent posts, remove media sitemaps, and noindex thank-you, register, members and groups pages. This is the cheapest high-impact fix in the report.</p></div>
+      </div>
+      <div class="priority">
+        <div class="no">2</div>
+        <div><h3>Restore measurement</h3><p>Only Universal Analytics is installed (<span class="small">UA-159950824-1</span>), which stopped processing hits in July 2023. Deploy GA4 with form, call and WhatsApp conversions, and connect Search Console.</p></div>
+      </div>
+      <div class="priority">
+        <div class="no">3</div>
+        <div><h3>Fix the largest contentful paint path</h3><p>The hero is a JavaScript slider with a placeholder <span class="small">dummy.png</span>. Preload a real hero image, cut render-blocking CSS and JS, and serve WebP/AVIF at the right size.</p></div>
+      </div>
+      <div class="priority">
+        <div class="no">4</div>
+        <div><h3>Rewrite the money pages</h3><p>Admissions, fees, contact and results are the pages that convert. Give each a 55-60 character title, a 150-160 character description, a keyword-led H1, and current content. The results page still says “Umang Job Fair 2018”.</p></div>
+      </div>
+      <div class="priority">
+        <div class="no">5</div>
+        <div><h3>Build school and local entity signals</h3><p>Add <span class="small">EducationalOrganization</span> schema with address, phone and founding date; fix inconsistent phone citations; audit the Google Business Profile and reviews.</p></div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="callout green">
+        <span class="label">What is already working</span>
+        HTTPS works, HTTP and slash variants redirect correctly, unknown URLs return a real 404,
+        canonicals are self-referencing on <b>https://www</b>, Yoast and XML sitemaps are in place,
+        the homepage has one H1, and static assets are cached for one year.
+      </div>
+      <div class="callout">
+        <span class="label" style="color:#E4572E;">Severity key</span>
+        <div class="legend">
+          <span><span class="badge b-critical">Critical</span> fix now</span>
+          <span><span class="badge b-high">High</span> next 30 days</span>
+          <span><span class="badge b-medium">Medium</span> next 90 days</span>
+          <span><span class="badge b-good">Working</span> no action</span>
+        </div>
+        <p class="tiny" style="margin:1.8mm 0 0;">Overall assessment: <b>Needs work</b>. Foundations are sound enough that the first week of fixes should move indexation, measurement and click-through quality.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="sheet">
+    <div class="page-head">
+      <div class="brandline"><b>Partap World School</b> &middot; SEO audit</div>
+      <div class="date">Site snapshot</div>
+    </div>
+
+    <div class="eyebrow">02 &middot; The site at a glance</div>
+    <h2>A large, content-rich site that needs curation.</h2>
+    <p class="lead">
+      The public site is a WordPress installation built on BeTheme, with Yoast SEO, Revolution Slider
+      and a long archive of school news. The design is responsive, but the content and technical layers
+      have grown without a clear SEO owner.
+    </p>
+
+    <div class="shot-wrap">
+      <img src="assets/home-desktop.jpg" alt="Partap World School homepage on desktop">
+    </div>
+    <div class="caption">Homepage on desktop, captured 30 October 2026. The initial viewport is dominated by a JavaScript-driven slider; the single H1 is not visible on screen in this state.</div>
+
+    <div class="grid g2" style="margin-top:4.5mm;grid-template-columns:44mm 1fr;gap:5mm;">
+      <div>
+        <div class="shot-mobile">
+          <img src="assets/home-mobile.jpg" alt="Partap World School homepage on mobile">
+        </div>
+        <div class="caption">Mobile, 390 &times; 844.</div>
+      </div>
+      <div>
+        <div class="grid g2" style="gap:4mm;">
+          <div>
+            <ul class="fact-list">
+              <li><b>School</b><br>Partap World School</li>
+              <li><b>Location</b><br>Pathankot, Punjab</li>
+              <li><b>Board</b><br>CBSE, co-educational</li>
+              <li><b>Model</b><br>Day boarding + residential</li>
+            </ul>
+          </div>
+          <div>
+            <ul class="fact-list">
+              <li><b>Classes</b><br>Pre-nursery to Class XII</li>
+              <li><b>Established</b><br>2006</li>
+              <li><b>Sitemap</b><br>~1,429 URLs</li>
+              <li><b>Stack</b><br>WordPress, BeTheme, Yoast</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:3mm;border-left-color:#175CD3;">
+          <span class="label" style="color:#175CD3;">Scope and method</span>
+          Public-site review of approximately 20 URLs: homepage, admissions, fees, contact, results,
+          disclosures and utility pages. We checked robots.txt, the sitemap index and child sitemaps,
+          response headers, redirects, 404 behaviour, server-rendered HTML, titles, descriptions, headings,
+          images, internal links and JSON-LD. No Search Console or Analytics access was available.
+          PageSpeed Insights was attempted twice and rate-limited (HTTP 429), so TTFB was measured directly.
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PAGE 3 -->
+  <section class="sheet">
+    <div class="page-head">
+      <div class="brandline"><b>Partap World School</b> &middot; SEO audit</div>
+      <div class="date">Technical SEO &middot; 01</div>
+    </div>
+
+    <div class="eyebrow">03 &middot; Indexation and architecture</div>
+    <h2>Google is being asked to crawl the wrong pages.</h2>
+    <p class="lead">
+      A sitemap should read like a curated table of contents. This one reads like a database export:
+      of roughly 1,429 URLs, 1,096 are media attachments and only 298 are pages or posts.
+    </p>
+
+    <div style="display:flex;height:7mm;border-radius:1.6mm;overflow:hidden;border:1px solid #E4E7EC;margin-bottom:2mm;">
+      <div style="width:76.7%;background:#D92D20;"></div>
+      <div style="width:12.8%;background:#F79009;"></div>
+      <div style="width:8%;background:#175CD3;"></div>
+      <div style="width:2.2%;background:#0E7C66;"></div>
+      <div style="width:0.3%;background:#98A2B3;"></div>
+    </div>
+    <div class="tiny muted" style="display:flex;justify-content:space-between;margin-bottom:5mm;">
+      <span>Attachments 1,096 (77%)</span>
+      <span>Posts 183 (13%)</span>
+      <span>Pages 115 (8%)</span>
+      <span>Categories 32 (2%)</span>
+    </div>
+
+    <div class="card critical" style="margin-bottom:3.5mm;">
+      <span class="badge b-critical">Critical</span>
+      <h3 style="margin-top:1.5mm;">1,096 attachment pages are exposed for indexing</h3>
+      <p><b>Evidence:</b> <span class="small">attachment-sitemap.xml</span> lists 1,000 URLs and <span class="small">attachment-sitemap2.xml</span> lists 96. A sampled page (<span class="small">/about-our-school/home_school_about_icon/</span>) returned HTTP 200 with <span class="small">index, follow</span> and a self-canonical.</p>
+      <p><b>Impact:</b> crawl budget is spent on image-only pages; thin URLs dilute site-level quality signals and slow discovery of admissions, fees and results pages.</p>
+      <p><b>Fix:</b> Yoast → Settings → Media pages → redirect attachment URLs to the parent post. Disable media in sitemaps, rebuild, then confirm the drop in Search Console.</p>
+      <div class="meta">Effort: 10 minutes &middot; Owner: SEO / Dev</div>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:3.5mm;">
+      <div class="card high">
+        <span class="badge b-high">High</span>
+        <h3 style="margin-top:1.5mm;">Utility pages return index, follow</h3>
+        <p><b>Evidence:</b> <span class="small">/thank-you/</span>, <span class="small">/register/</span>, <span class="small">/members/</span> and <span class="small">/groups/</span> all return HTTP 200 with <span class="small">index, follow</span>, no meta description, and appear in <span class="small">page-sitemap.xml</span>.</p>
+        <p><b>Fix:</b> set these, plus activate, activity and internal feedback forms, to <span class="small">noindex</span> and remove them from the sitemap. Keep <span class="small">/thank-you/</span> available for conversion tracking.</p>
+      </div>
+      <div class="card medium">
+        <span class="badge b-medium">Medium</span>
+        <h3 style="margin-top:1.5mm;">robots.txt blocks what the sitemap submits</h3>
+        <p><b>Evidence:</b> <span class="small">robots.txt</span> disallows <span class="small">/category/</span>, but <span class="small">category-sitemap.xml</span> lists 32 category URLs. The sitemap directive also points to <span class="small">http://</span>.</p>
+        <p><b>Fix:</b> decide one policy. Either allow categories and keep them, or remove the category sitemap. Change the directive to <span class="small">https://www.partapworldschool.edu.in/sitemap_index.xml</span>.</p>
+      </div>
+    </div>
+
+    <div class="card high">
+      <span class="badge b-high">High</span>
+      <h3 style="margin-top:1.5mm;">Duplicate URL families split relevance</h3>
+      <p>The sitemap exposes multiple pages competing for the same intent. Pick one canonical page per topic and 301 the rest.</p>
+      <ul class="split-list">
+        <li><span class="small">/about-our-school/</span> vs <span class="small">/aboutpws/</span></li>
+        <li><span class="small">/fee-structure/</span> vs <span class="small">/fee-structure-pws/</span> vs <span class="small">/fee-2023-24/</span></li>
+        <li><span class="small">/apply-now/</span> vs <span class="small">/enquiry-form/</span> vs <span class="small">/register/</span></li>
+        <li><span class="small">/results/</span> vs <span class="small">/results-academics/</span> vs <span class="small">/result/</span></li>
+        <li><span class="small">/mandatory-disclosure/</span> vs <span class="small">/mandatory-disclosure-document/</span></li>
+        <li><span class="small">/internationalism/</span> vs <span class="small">/internationalism-at-pws/</span></li>
+        <li><span class="small">/booklist/</span> vs <span class="small">/booklist-2/</span></li>
+        <li><span class="small">/academic-calendar/</span> vs <span class="small">/annual-academic-calendar/</span></li>
+      </ul>
+      <div class="meta">Also audit the 12 class pages (<span class="small">/class-1st/</span> to <span class="small">/class-12th/</span>) and consolidate any that cannot earn unique content.</div>
+    </div>
+
+    <div class="strip" style="margin-top:4mm;">
+      <div class="item"><b>1,096</b><span>attachment URLs</span></div>
+      <div class="item"><b>183</b><span>blog posts</span></div>
+      <div class="item"><b>115</b><span>pages</span></div>
+      <div class="item"><b>32</b><span>categories</span></div>
+      <div class="item"><b>23</b><span>stylesheets</span></div>
+      <div class="item"><b>40+</b><span>scripts</span></div>
+    </div>
+  </section>
+
+  <!-- PAGE 4 -->
+  <section class="sheet">
+    <div class="page-head">
+      <div class="brandline"><b>Partap World School</b> &middot; SEO audit</div>
+      <div class="date">Technical SEO &middot; 02</div>
+    </div>
+
+    <div class="eyebrow">04 &middot; Performance</div>
+    <h2>The page is heavy before the first pixel.</h2>
+    <p class="lead">
+      The homepage took 2.05 seconds to return its first byte in our test. It ships 246.7 KB of
+      compressed HTML, 23 stylesheets and more than 40 external scripts. The hero image is not in the
+      initial HTML at all; it is hidden behind a JavaScript lazy-loader.
+    </p>
+
+    <div class="bar-row">
+      <div class="bar-label">Time to first byte</div>
+      <div class="bar-track"><div class="bar-fill" style="width:100%;"></div><div class="bar-target" style="left:39%;"></div></div>
+      <div class="bar-val">2.05s</div>
+    </div>
+    <div class="bar-note">Target: under 0.8s (marker). Measured directly from the origin; no CDN observed.</div>
+
+    <div class="bar-row">
+      <div class="bar-label">HTML, compressed</div>
+      <div class="bar-track"><div class="bar-fill" style="width:100%;"></div><div class="bar-target" style="left:40%;"></div></div>
+      <div class="bar-val">246.7 KB</div>
+    </div>
+    <div class="bar-note">A typical content page should stay near 100 KB compressed; this document is more than double that.</div>
+
+    <div class="bar-row">
+      <div class="bar-label">Theme CSS file</div>
+      <div class="bar-track"><div class="bar-fill" style="width:100%;"></div><div class="bar-target" style="left:30%;"></div></div>
+      <div class="bar-val">492 KB</div>
+    </div>
+    <div class="bar-note">One stylesheet (<span class="small">be.css</span>) is larger than the entire HTML document. It is render-blocking.</div>
+
+    <div class="bar-row">
+      <div class="bar-label">Stylesheets</div>
+      <div class="bar-track"><div class="bar-fill amber" style="width:100%;"></div><div class="bar-target" style="left:22%;"></div></div>
+      <div class="bar-val">23 files</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">External scripts</div>
+      <div class="bar-track"><div class="bar-fill" style="width:100%;"></div><div class="bar-target" style="left:25%;"></div></div>
+      <div class="bar-val">40+ files</div>
+    </div>
+    <div class="bar-note" style="margin-top:-1mm;">jQuery, jQuery Migrate, Revolution Slider, isotope, carouFredSel, cycle2 and theme plugins all load on the homepage.</div>
+
+    <div class="grid g2" style="margin-top:1.5mm;">
+      <div class="card critical">
+        <span class="badge b-critical">Critical</span>
+        <h3 style="margin-top:1.5mm;">The LCP image is not discoverable</h3>
+        <p>The hero images use <span class="small">src="data:image/gif..."</span> plus <span class="small">data-lazyload</span>; the real image is requested only after JavaScript runs. The H1 also lives inside the slider and was not visible in the captured viewport.</p>
+        <p><b>Fix:</b> render a real <span class="small">&lt;img&gt;</span> with <span class="small">fetchpriority="high"</span>, preload it, set dimensions, and remove the slider dependency for the first screen.</p>
+      </div>
+      <div class="card high">
+        <span class="badge b-high">High</span>
+        <h3 style="margin-top:1.5mm;">Render-blocking payload</h3>
+        <p>Twenty-three stylesheets and 40+ scripts compete for bandwidth and main-thread time. <span class="small">be.css</span> alone is 492 KB unminified. Many assets are only needed on one template.</p>
+        <p><b>Fix:</b> inline critical CSS, defer the rest, remove unused plugins/sliders, and load scripts per template rather than site-wide.</p>
+      </div>
+      <div class="card high">
+        <span class="badge b-high">High</span>
+        <h3 style="margin-top:1.5mm;">Oversized images</h3>
+        <p>Homepage images include 2,048 &times; 1,358 JPGs and a 232 KB hero JPG. No WebP or AVIF appears in the markup, and several images have no dimensions.</p>
+        <p><b>Fix:</b> serve responsive WebP/AVIF, cap hero width at the display size, add width/height, and compress below 150 KB where possible.</p>
+      </div>
+      <div class="card high">
+        <span class="badge b-high">High</span>
+        <h3 style="margin-top:1.5mm;">Origin and caching</h3>
+        <p>No CDN headers were observed, and HTML is served with <span class="small">Cache-Control: max-age=0</span>. Static files are cached for one year, which is good, but the document itself has no edge cache.</p>
+        <p><b>Fix:</b> put the site behind a CDN with full-page cache, enable Brotli/HTTP2+, and add HSTS once HTTPS is stable.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:4mm;">
+      <span class="label" style="color:#E4572E;">Fix first</span>
+      Preload the real hero and remove the JS dependency &middot; inline critical CSS &middot; remove Revolution Slider
+      from the homepage &middot; convert images to WebP/AVIF &middot; add a CDN and full-page cache.
+      <span class="tiny muted" style="display:block;margin-top:1.5mm;">PageSpeed Insights was rate-limited (HTTP 429) during this audit; rerun it on the homepage, admissions, fees and contact pages for field data.</span>
+    </div>
+  </section>
+
+  <!-- PAGE 5 -->
+  <section class="sheet">
+    <div class="page-head">
+      <div class="brandline"><b>Partap World School</b> &middot; SEO audit</div>
+      <div class="date">Technical SEO &middot; 03</div>
+    </div>
+
+    <div class="eyebrow">05 &middot; Measurement, schema and trust</div>
+    <h2>You cannot optimize what you cannot see.</h2>
+    <p class="lead">
+      Measurement is the most urgent non-content issue. The site still calls Universal Analytics,
+      which stopped processing hits in July 2023. GA4 and conversion events are not present in the
+      homepage HTML, so there is no reliable view of what parents do after they arrive.
+    </p>
+
+    <div class="grid g2" style="margin-bottom:3.5mm;">
+      <div class="card critical">
+        <span class="badge b-critical">Critical</span>
+        <h3 style="margin-top:1.5mm;">Analytics stopped collecting in 2023</h3>
+        <p><b>Evidence:</b> the page loads <span class="small">gtag/js?id=UA-159950824-1</span> and configures that ID. No <span class="small">G-</span> measurement ID or GTM container was found.</p>
+        <p><b>Impact:</b> no organic traffic, conversion, or landing-page data to guide content and budget decisions.</p>
+        <p><b>Fix:</b> deploy GA4 via GTM; track form submit (Contact Form 7), phone clicks, WhatsApp clicks and the thank-you page; mark each as a conversion; link Search Console and enable the GSC–GA4 integration.</p>
+      </div>
+      <div class="card medium">
+        <span class="badge b-medium">Medium</span>
+        <h3 style="margin-top:1.5mm;">Mobile and transport hardening</h3>
+        <p><b>Evidence:</b> <span class="small">viewport</span> uses <span class="small">maximum-scale=1</span>, which blocks pinch zoom. No <span class="small">Strict-Transport-Security</span> header is returned.</p>
+        <p><b>Impact:</b> accessibility friction on mobile and weaker HTTPS enforcement.</p>
+        <p><b>Fix:</b> remove <span class="small">maximum-scale=1</span> and add HSTS once the HTTPS setup is stable. HTTPS, HTTP-to-HTTPS redirects, slash redirects and 404 handling are already correct.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:3.5mm;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6mm;">
+        <div style="flex:1;">
+          <span class="badge b-medium">Medium</span>
+          <h3 style="margin-top:1.5mm;">Schema is generic, not school-specific</h3>
+          <p><b>Evidence:</b> Yoast outputs <span class="small">WebPage</span>, <span class="small">BreadcrumbList</span>, <span class="small">WebSite</span> and <span class="small">Organization</span>. There is no <span class="small">School</span>/<span class="small">EducationalOrganization</span>, no address, no telephone, no founding date, and no FAQ or Event markup.</p>
+          <p><b>Fix:</b> add an <span class="small">EducationalOrganization</span> entity with full NAP, logo, founding year and social profiles. Add <span class="small">FAQPage</span> to admissions and fees, and <span class="small">Event</span> for open days. Validate with Google's Rich Results Test.</p>
+        </div>
+        <div style="flex:1;">
+          <div class="code"><span class="k">{
+  "@context"</span>: <span class="s">"https://schema.org"</span>,
+  <span class="k">"@type"</span>: <span class="s">"EducationalOrganization"</span>,
+  <span class="k">"name"</span>: <span class="s">"Partap World School"</span>,
+  <span class="k">"url"</span>: <span class="s">"https://www.partapworldschool.edu.in/"</span>,
+  <span class="k">"telephone"</span>: <span class="s">"+91-9356410177"</span>,
+  <span class="k">"email"</span>: <span class="s">"pwsptk@gmail.com"</span>,
+  <span class="k">"address"</span>: { <span class="k">"@type"</span>: <span class="s">"PostalAddress"</span>,
+    <span class="k">"streetAddress"</span>: <span class="s">"Defence Road, Kuther, P.O. Sionty"</span>,
+    <span class="k">"addressLocality"</span>: <span class="s">"Pathankot"</span>,
+    <span class="k">"addressRegion"</span>: <span class="s">"Punjab"</span>,
+    <span class="k">"postalCode"</span>: <span class="s">"145001"</span>,
+    <span class="k">"addressCountry"</span>: <span class="s">"IN"</span> },
+  <span class="k">"foundingDate"</span>: <span class="s">"2006"</span>
+}</span></div>
+          <div class="tiny muted" style="margin-top:1.5mm;">Keep Yoast's Organization graph; add the school-specific fields rather than replacing it.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <span class="label">A small but useful win</span>
+      The Google and Bing verification tags are already in the HTML, and canonicals point consistently to
+      <b>https://www.partapworldschool.edu.in</b>. That means the indexing foundation is ready for the cleanup work above.
+    </div>
+  </section>
+
+  <!-- PAGE 6 -->
+  <section class="sheet">
+    <div class="page-head">
+      <div class="brandline"><b>Partap World School</b> &middot; SEO audit</div>
+      <div class="date">On-page SEO</div>
+    </div>
+
+    <div class="eyebrow">06 &middot; On-page optimization</div>
+    <h2>The money pages are under-optimized.</h2>
+    <p class="lead">
+      Parents compare admissions, fees, results and location. Those are exactly the pages where titles
+      are generic, descriptions are missing, and the H1 is a bare label. The homepage title, by contrast,
+      is 142 characters of stacked keywords.
+    </p>
+
+    <table style="margin-bottom:4mm;">
+      <thead>
+        <tr><th style="width:27%;">Page</th><th style="width:8%;">Title</th><th style="width:10%;">Meta desc</th><th style="width:25%;">H1</th><th>Issue</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="path">/</td><td class="warn">142 chars</td><td class="good">148 chars</td><td>“DISCOVER ASPIRE ACHIEVE…”</td><td>Keyword-stuffed title; H1 is a slogan inside the slider</td></tr>
+        <tr><td class="path">/admission-process/</td><td class="warn">39</td><td class="bad">Missing</td><td>Admission Process</td><td>No location or admission year; generic H1</td></tr>
+        <tr><td class="path">/fee-structure-pws/</td><td class="warn">35</td><td class="bad">Missing</td><td>Fee Structure</td><td>Duplicate of <span class="small">/fee-structure/</span>; no CTA</td></tr>
+        <tr><td class="path">/contact-us/</td><td class="warn">48</td><td class="bad">Missing</td><td>Contact us – PWS Pathankot</td><td>No description; no directions/phone in copy</td></tr>
+        <tr><td class="path">/apply-now/</td><td class="warn">34</td><td class="bad">Missing</td><td>Apply Now</td><td>Overlaps enquiry and register pages</td></tr>
+        <tr><td class="path">/results/</td><td class="bad">30</td><td class="bad">Missing</td><td>Results Umang Job Fair 2018</td><td>Outdated page pretending to be a results hub</td></tr>
+        <tr><td class="path">/about-our-school/</td><td class="warn">34</td><td class="bad">Missing</td><td>About our school</td><td>Duplicate of <span class="small">/aboutpws/</span></td></tr>
+        <tr><td class="path">/thank-you/</td><td class="warn">24</td><td class="bad">Missing</td><td>Thank You</td><td>Should be noindex</td></tr>
+        <tr><td class="path">/mandatory-disclosure-document/</td><td class="warn">41</td><td class="bad">Missing</td><td>Mandatory Disclosure Document</td><td>Duplicate of <span class="small">/mandatory-disclosure/</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid g3" style="margin-bottom:4mm;">
+      <div class="card">
+        <h3>Titles and descriptions</h3>
+        <p class="small">15 of 17 sampled pages have no meta description. The homepage title adds three keyword phrases and a “Top 10” claim; Google will truncate or rewrite it.</p>
+        <p class="small"><b>Fix:</b> one primary intent per page, 55–60 character title, 150–160 character description with location and a reason to click.</p>
+      </div>
+      <div class="card">
+        <h3>Social previews and images</h3>
+        <p class="small">The homepage and fee page have no <span class="small">og:image</span>, yet both use a large Twitter card. 15 of 31 homepage images have empty alt text; the logo alt is “Logo-17”.</p>
+        <p class="small"><b>Fix:</b> default 1200×630 OG image, descriptive alt text, descriptive filenames, WebP.</p>
+      </div>
+      <div class="card">
+        <h3>Internal links and headings</h3>
+        <p class="small">The homepage carries 191 internal links and no visible breadcrumbs. The single H1 sits inside the rotating slider and was not visible in the initial viewport.</p>
+        <p class="small"><b>Fix:</b> trim navigation, add breadcrumbs, keep a persistent H1 with “CBSE school in Pathankot” language.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="label" style="color:#E4572E;">Recommended title patterns</span>
+      <div class="grid g2" style="gap:1.4mm 6mm;margin-top:1.5mm;">
+        <div class="small"><b>Home:</b> Partap World School, Pathankot | CBSE Day &amp; Residential School</div>
+        <div class="small"><b>Admissions:</b> Admissions 2027-28 | Partap World School, Pathankot</div>
+        <div class="small"><b>Fees:</b> Fee Structure 2026-27 | Partap World School, Pathankot</div>
+        <div class="small"><b>Results:</b> CBSE Results &amp; Toppers | Partap World School, Pathankot</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 7 -->
+  <section class="sheet">
+    <div class="page-head">
+      <div class="brandline"><b>Partap World School</b> &middot; SEO audit</div>
+      <div class="date">Content and local</div>
+    </div>
+
+    <div class="eyebrow">07 &middot; Content, E-E-A-T and local SEO</div>
+    <h2>Content and local signals need a reset.</h2>
+    <p class="lead">
+      The school has more raw material than most competitors: results, events, faculty, infrastructure,
+      international programmes and years of photographs. The problem is curation, freshness and ownership
+      of the questions parents actually search.
+    </p>
+
+    <div class="grid g2" style="margin-bottom:4mm;">
+      <div class="card">
+        <h3>Content quality and freshness</h3>
+        <ul class="checklist">
+          <li><b>Stale core pages.</b> Admissions (2018), about (2015), results (2018) and many sitemap pages carry last-modified dates from 2015–2018.</li>
+          <li><b>Outdated proof points.</b> The homepage still leans on a 2018 NASA visit, the 35th National Games and a 2019 award. Update or remove.</li>
+          <li><b>Thin/off-topic archive.</b> 183 posts include “Best thoughts that will motivate you daily” and old event galleries. Prune or noindex low-value posts.</li>
+          <li><b>Third-party portals.</b> Admissionschool, Ezyschooling and BetterStudy appear in search results with fee tables and admission details. The official page should own those answers.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Local entity and E-E-A-T</h3>
+        <ul class="checklist">
+          <li><b>On-site NAP exists.</b> The contact page has address, phone, email and a map embed. Keep it visible in the footer and contact page.</li>
+          <li><b>Citations disagree.</b> The site lists 9356410177 / 9814750752; directories list 9464833334 / 9814050752 and 9814690000. Audit and standardise.</li>
+          <li><b>Google Business Profile.</b> Audit categories, hours, photos, posts, Q&amp;A and reviews; request reviews after admissions and events.</li>
+          <li><b>Schema and proof.</b> Add school schema, author/faculty credentials, year-by-year results and a real testimonials page.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card soft" style="margin-bottom:4mm;">
+      <h3>Build these content clusters</h3>
+      <p class="small">One strong page per intent, interlinked from the homepage and navigation:</p>
+      <div class="tags">
+        <span class="tag">Admissions 2027-28</span>
+        <span class="tag">Fee structure</span>
+        <span class="tag">Scholarships</span>
+        <span class="tag">CBSE results</span>
+        <span class="tag">Day boarding vs residential</span>
+        <span class="tag">Hostel facilities</span>
+        <span class="tag">Transport routes</span>
+        <span class="tag">Campus life</span>
+        <span class="tag">Faculty and leadership</span>
+        <span class="tag">School in Pathankot</span>
+        <span class="tag">JEE/NEET support</span>
+        <span class="tag">International programmes</span>
+      </div>
+    </div>
+
+    <div class="callout" style="border-left-color:#175CD3;background:#F5F8FF;">
+      <span class="label" style="color:#175CD3;">The ownership test</span>
+      Search for “Partap World School fees” and “Partap World School admission”. If a third-party directory
+      is the best answer, the school is ceding high-intent traffic. Publish official fee tables, dates,
+      documents and FAQs, and keep them updated every session.
+    </div>
+
+    <div class="eyebrow" style="margin-top:4mm;">Priority content briefs</div>
+    <table style="margin-bottom:1.5mm;">
+      <thead>
+        <tr><th style="width:32%;">Page / topic</th><th style="width:16%;">Intent</th><th>What the page must contain</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Admissions 2027-28</b></td><td>Transactional</td><td>Dates, steps, documents, FAQs, apply CTA</td></tr>
+        <tr><td><b>Fee structure 2026-27</b></td><td>Commercial</td><td>Official tables, payment schedule, download, contact</td></tr>
+        <tr><td><b>CBSE results 2024-2026</b></td><td>Trust</td><td>Year-wise tables, toppers, university offers</td></tr>
+        <tr><td><b>Day boarding vs residential</b></td><td>Comparison</td><td>Routines, costs, safety, parent FAQ</td></tr>
+        <tr><td><b>Hostel and transport</b></td><td>Local</td><td>Photo tour, routes, timings, safety</td></tr>
+        <tr><td><b>Faculty and leadership</b></td><td>E-E-A-T</td><td>Credentials, experience, profiles</td></tr>
+      </tbody>
+    </table>
+    <p class="tiny muted" style="margin-top:0;">
+      Third-party contact details were observed on 30 October 2026 and may be outdated; verify each listing
+      before changing the site. Use visible testimonials, not self-serving review schema.
+    </p>
+  </section>
+
+  <!-- PAGE 8 -->
+  <section class="sheet">
+    <div class="page-head">
+      <div class="brandline"><b>Partap World School</b> &middot; SEO audit</div>
+      <div class="date">Roadmap</div>
+    </div>
+
+    <div class="eyebrow">08 &middot; 90-day roadmap</div>
+    <h2>A 90-day recovery plan.</h2>
+    <p class="lead">
+      Sequence matters. Fix indexation and measurement first, then rebuild the money pages and local
+      signals, then invest in content. Most of the first week is configuration, not development.
+    </p>
+
+    <div class="timeline">
+      <div class="phase">
+        <div class="when">Days 1–7 &middot; Stop the bleeding</div>
+        <h3>Fix what is actively wrong</h3>
+        <ul>
+          <li>Redirect attachment pages to parent posts; disable media sitemaps.</li>
+          <li>Noindex thank-you, register, members and groups; remove from sitemap.</li>
+          <li>Deploy GA4 + four conversion events; link Search Console.</li>
+          <li>Resolve the robots/category sitemap conflict; use HTTPS in the sitemap directive.</li>
+          <li>Rewrite the homepage title and descriptions for home, admissions, fees, contact and results.</li>
+          <li>Run a PageSpeed baseline on five key URLs.</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="when">Weeks 2–4 &middot; Rebuild</div>
+        <h3>Make the foundation coherent</h3>
+        <ul>
+          <li>Ship a 301 map for duplicate URL families.</li>
+          <li>Add EducationalOrganization schema with full NAP.</li>
+          <li>Audit and fix Google Business Profile and citations.</li>
+          <li>Fix LCP: real hero image, critical CSS, CDN, WebP/AVIF.</li>
+          <li>Add OG images, alt text, breadcrumbs and remove the zoom lock.</li>
+          <li>Refresh admissions, fees, results and about content.</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="when">Months 2–3 &middot; Grow</div>
+        <h3>Earn the clicks</h3>
+        <ul>
+          <li>Prune or noindex thin and off-topic posts.</li>
+          <li>Build the admissions, fees, results and boarding clusters.</li>
+          <li>Add internal links from the homepage to money pages.</li>
+          <li>Monitor index coverage and Core Web Vitals monthly.</li>
+          <li>Track queries in positions 8–20 and improve those pages first.</li>
+          <li>Start a quarterly content refresh and review-request routine.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="eyebrow" style="margin-top:4mm;">Sequencing at a glance</div>
+    <table class="gantt">
+      <thead>
+        <tr>
+          <th class="task-h">Workstream</th>
+          <th>W1</th><th>W2</th><th>W3</th><th>W4</th><th>W5</th><th>W6</th>
+          <th>W7</th><th>W8</th><th>W9</th><th>W10</th><th>W11</th><th>W12</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="task">Index cleanup</td>
+          <td class="on"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr>
+          <td class="task">Measurement</td>
+          <td class="on blue"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr>
+          <td class="task">Money pages</td>
+          <td class="on amber"></td><td class="on amber"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr>
+          <td class="task">Performance</td>
+          <td></td><td class="on teal"></td><td class="on teal"></td><td class="on teal"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr>
+          <td class="task">Schema + local</td>
+          <td></td><td></td><td class="on blue"></td><td class="on blue"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr>
+          <td class="task">Content refresh</td>
+          <td></td><td></td><td class="on amber"></td><td class="on amber"></td><td class="on amber"></td><td class="on amber"></td><td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr>
+          <td class="task">Prune + clusters</td>
+          <td></td><td></td><td></td><td></td><td></td><td class="on teal"></td><td class="on teal"></td><td class="on teal"></td><td class="on teal"></td><td class="on teal"></td><td class="on teal"></td><td class="on teal"></td>
+        </tr>
+        <tr>
+          <td class="task">Monitoring</td>
+          <td></td><td></td><td></td><td></td><td class="on grey"></td><td class="on grey"></td><td class="on grey"></td><td class="on grey"></td><td class="on grey"></td><td class="on grey"></td><td class="on grey"></td><td class="on grey"></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="gantt-legend">
+      <span><i style="background:#E4572E;"></i>Foundation</span>
+      <span><i style="background:#175CD3;"></i>Measurement</span>
+      <span><i style="background:#F79009;"></i>Content</span>
+      <span><i style="background:#0E7C66;"></i>Delivery</span>
+      <span><i style="background:#98A2B3;"></i>Monitoring</span>
+      <span style="margin-left:auto;">Indicative sequencing only</span>
+    </div>
+
+    <div class="card soft" style="margin-top:4.5mm;">
+      <h3>Quick wins under one day</h3>
+      <div class="grid g3" style="gap:1.5mm 6mm;">
+        <div class="small"><b>10 min</b> &middot; Attachment redirect + sitemap cleanup</div>
+        <div class="small"><b>15 min</b> &middot; Homepage title rewrite</div>
+        <div class="small"><b>30 min</b> &middot; Noindex utility pages</div>
+        <div class="small"><b>10 min</b> &middot; robots/sitemap fixes</div>
+        <div class="small"><b>3 hrs</b> &middot; GA4 + conversion events</div>
+        <div class="small"><b>3 hrs</b> &middot; Meta descriptions for five pages</div>
+      </div>
+    </div>
+
+    <p class="tiny muted" style="margin-top:3mm;">
+      Suggested owners: Dev (redirects, CSS/JS, schema, CDN, HSTS), SEO (index policy, titles, meta, internal
+      links, tracking checks), Content (money pages, FAQs, clusters), Client (fee data, dates, photos, GBP access).
+    </p>
+  </section>
+
+  <!-- PAGE 9 -->
+  <section class="sheet">
+    <div class="page-head">
+      <div class="brandline"><b>Partap World School</b> &middot; SEO audit</div>
+      <div class="date">Action plan</div>
+    </div>
+
+    <div class="eyebrow">09 &middot; Prioritized action plan</div>
+    <h2>What to do, in what order.</h2>
+    <p class="lead">
+      The plan is ordered by leverage and dependency. Do not start a content programme until indexation
+      and measurement are clean; otherwise the new work cannot be evaluated.
+    </p>
+
+    <table style="margin-bottom:4.5mm;">
+      <thead>
+        <tr><th style="width:6%;">#</th><th style="width:10%;">Priority</th><th style="width:40%;">Action</th><th style="width:12%;">Effort</th><th style="width:14%;">Impact</th><th>Owner</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><span class="badge b-critical">Critical</span></td><td>Redirect attachment pages; disable media sitemaps</td><td>10 min</td><td class="good">High</td><td>SEO/Dev</td></tr>
+        <tr><td>2</td><td><span class="badge b-critical">Critical</span></td><td>Noindex utility and membership pages; remove from sitemap</td><td>30 min</td><td class="good">High</td><td>SEO</td></tr>
+        <tr><td>3</td><td><span class="badge b-critical">Critical</span></td><td>GA4 + form, call and WhatsApp conversions; connect GSC</td><td>3 hrs</td><td class="good">High</td><td>Analytics</td></tr>
+        <tr><td>4</td><td><span class="badge b-critical">Critical</span></td><td>Homepage title + descriptions for five money pages</td><td>3 hrs</td><td class="good">High</td><td>Content/SEO</td></tr>
+        <tr><td>5</td><td><span class="badge b-critical">Critical</span></td><td>LCP fix, critical CSS, CDN, image compression</td><td>1–2 wks</td><td class="good">High</td><td>Dev</td></tr>
+        <tr><td>6</td><td><span class="badge b-high">High</span></td><td>301 map for duplicate URL families</td><td>1 wk</td><td class="good">High</td><td>SEO/Dev</td></tr>
+        <tr><td>7</td><td><span class="badge b-high">High</span></td><td>EducationalOrganization schema + NAP</td><td>3 hrs</td><td class="warn">Med–High</td><td>Dev/SEO</td></tr>
+        <tr><td>8</td><td><span class="badge b-high">High</span></td><td>Google Business Profile audit + citation cleanup</td><td>1 wk</td><td class="warn">Med–High</td><td>Local SEO</td></tr>
+        <tr><td>9</td><td><span class="badge b-high">High</span></td><td>OG images, alt text, breadcrumbs, remove zoom lock</td><td>1 day</td><td class="warn">Medium</td><td>Dev/Content</td></tr>
+        <tr><td>10</td><td><span class="badge b-medium">Medium</span></td><td>Refresh admissions, fees, results, about; remove stale claims</td><td>2 wks</td><td class="warn">Medium</td><td>Content</td></tr>
+        <tr><td>11</td><td><span class="badge b-medium">Medium</span></td><td>Prune/noindex thin posts; build clusters and FAQs</td><td>Ongoing</td><td class="warn">Medium</td><td>Content/SEO</td></tr>
+        <tr><td>12</td><td><span class="badge b-medium">Medium</span></td><td>HSTS, plugin cleanup, security review</td><td>1 wk</td><td class="warn">Medium</td><td>Dev</td></tr>
+      </tbody>
+    </table>
+
+    <div class="eyebrow">90-day success measures</div>
+    <div class="kpis" style="margin-bottom:3mm;grid-template-columns:repeat(3,1fr);">
+      <div class="kpi"><b>0</b><span>Indexed attachment URLs</span></div>
+      <div class="kpi"><b>100%</b><span>Money pages with unique title + description</span></div>
+      <div class="kpi"><b>4</b><span>GA4 conversion events live</span></div>
+      <div class="kpi"><b>&lt;2.5s</b><span>Mobile LCP target</span></div>
+      <div class="kpi"><b>100%</b><span>GBP/citation NAP match</span></div>
+      <div class="kpi"><b>10+</b><span>Queries in positions 8–20 identified and improved</span></div>
+    </div>
+
+    <p class="tiny muted">
+      These are process targets, not traffic guarantees. A traffic forecast needs the Search Console
+      baseline, conversion values and admission capacity. Once GA4 and GSC are live, the next report can
+      quantify cost per enquiry and prioritize pages by revenue rather than clicks.
+    </p>
+  </section>
+
+  <!-- PAGE 10 -->
+  <section class="sheet last">
+    <div class="page-head">
+      <div class="brandline"><b>Partap World School</b> &middot; SEO audit</div>
+      <div class="date">Method and next steps</div>
+    </div>
+
+    <div class="eyebrow">10 &middot; Methodology and limitations</div>
+    <h2>How this audit was produced.</h2>
+    <p class="lead">
+      This is a public-site audit. It is designed to identify what is visibly wrong and what to fix first,
+      not to replace a full crawl and Search Console analysis.
+    </p>
+
+    <div class="grid g2" style="margin-bottom:4mm;">
+      <div class="card soft">
+        <h3>What we checked</h3>
+        <ul class="checklist">
+          <li>robots.txt, sitemap index and all child sitemaps</li>
+          <li>HTTP headers, HTTP-to-HTTPS, slash and 404 behaviour</li>
+          <li>Titles, meta descriptions, H1s, canonicals and robots meta</li>
+          <li>Open Graph, image alt text, image weight and formats</li>
+          <li>Internal links, URL duplication and indexable utility pages</li>
+          <li>Server-rendered JSON-LD (Yoast schema graph)</li>
+          <li>Direct TTFB measurement and PageSpeed API attempt</li>
+        </ul>
+      </div>
+      <div class="card soft">
+        <h3>Limitations</h3>
+        <ul class="checklist">
+          <li>No Search Console or Analytics access, so index coverage and query data are not included.</li>
+          <li>Sampled roughly 20 URLs; this is not a full crawl of all 1,429 sitemap URLs.</li>
+          <li>PageSpeed Insights returned HTTP 429, so no field or lab Core Web Vitals were available.</li>
+          <li>Schema was verified in server-rendered HTML; JS-injected additions would not be visible.</li>
+          <li>Third-party citation data may be stale; verify before editing the site.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:4.5mm;">
+      <h3>To go deeper, we need</h3>
+      <div class="grid g2" style="gap:1.2mm 6mm;">
+        <div class="small">Search Console + GA4 access</div>
+        <div class="small">Google Business Profile access</div>
+        <div class="small">CMS/admin access for fixes</div>
+        <div class="small">Target keyword and competitor list</div>
+        <div class="small">A full Screaming Frog crawl</div>
+        <div class="small">Admission goals and intake capacity</div>
+      </div>
+    </div>
+
+    <div class="dark-panel">
+      <div class="kicker">The bottom line</div>
+      <h3>The foundation is fixable. The first seven days matter most.</h3>
+      <p>
+        Clean the index, restore measurement, and fix the five money pages. Those changes are low-risk,
+        fast, and make every later content and paid-media decision more reliable. The school does not need
+        a new website to win search; it needs the current one to be easier to crawl, understand and trust.
+      </p>
+      <div class="tiny" style="color:rgba(255,255,255,0.5);margin-top:5mm;position:relative;z-index:2;">
+        Prepared by Imagist Media &middot; SEO audit &middot; October 2026 &middot; Public-site review
+      </div>
+    </div>
+
+    <p class="footnote" style="margin-top:4mm;">
+      Sources: partapworldschool.edu.in homepage and sampled pages, robots.txt, sitemap_index.xml,
+      page-sitemap.xml, post-sitemap.xml, attachment-sitemap.xml, attachment-sitemap2.xml,
+      category-sitemap.xml, HTTP response headers, and direct requests made on 30 October 2026.
+    </p>
+  </section>
+
+</body>
+</html>

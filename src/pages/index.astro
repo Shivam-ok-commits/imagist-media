@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import ProjectModal from "../components/layout/ProjectModal.astro";
+import Hero from "../components/sections/Hero.astro";
+import InfoStrip from "../components/sections/InfoStrip.astro";
+import Approach from "../components/sections/Approach.astro";
+import CaseStudy from "../components/sections/CaseStudy.astro";
+import Portfolio from "../components/sections/Portfolio.astro";
+import Feedback from "../components/sections/Feedback.astro";
+import Services from "../components/sections/Services.astro";
+import About from "../components/sections/About.astro";
+import Contact from "../components/sections/Contact.astro";
+---
+
+<BaseLayout>
+  <Header />
+  <main id="main">
+    <Hero />
+    <InfoStrip />
+    <Approach />
+    <CaseStudy />
+    <Portfolio />
+    <Feedback />
+    <Services />
+    <About />
+    <Contact />
+  </main>
+
+  <Footer />
+  <ProjectModal />
+  <div class="motion-progress" aria-hidden="true"></div>
+</BaseLayout>

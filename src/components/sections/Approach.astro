@@ -1,0 +1,29 @@
+---
+import { processSteps } from "../../data/process";
+---
+
+<section class="section approach" id="approach" aria-labelledby="approach-title">
+  <div class="shell">
+    <header class="section-head reveal">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-num">03</span> Our Process</p>
+        <h2 class="section-title" id="approach-title">
+          <svg class="icon star star--title" aria-hidden="true"><use href="#i-star" /></svg>
+          Our approach
+        </h2>
+      </div>
+      <p class="section-note">Five deliberate stages, from first question to compounding growth.</p>
+    </header>
+
+    <ol class="steps reveal">
+      {processSteps.map((step) => (
+        <li class="step">
+          <svg class="icon step-icon" aria-hidden="true"><use href={`#${step.icon}`} /></svg>
+          <span class="step-num">{step.number}</span>
+          <h3>{step.title}</h3>
+          <p>{step.description}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

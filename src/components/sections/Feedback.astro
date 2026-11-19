@@ -1,0 +1,116 @@
+---
+import { reviews } from "../../data/reviews";
+
+const pad = (value: number) => String(value).padStart(2, "0");
+---
+
+<section class="feedback" id="client-feedback" aria-labelledby="feedback-title">
+  <div class="shell feedback-shell">
+    <header class="feedback-head reveal">
+      <div class="feedback-head-copy">
+        <p class="eyebrow"><span class="eyebrow-num">06</span> Client Feedback</p>
+        <h2 class="feedback-title" id="feedback-title">
+          <span>Good work.</span>
+          <span class="feedback-title-alt"><em>Real partnerships.</em></span>
+        </h2>
+      </div>
+      <p class="feedback-support">&ldquo;Meaningful collaborations, built on trust, creativity, and a shared ambition to do better.&rdquo;</p>
+    </header>
+
+    <div class="feedback-stage reveal" style="--d:.08s">
+      <div class="feedback-rail feedback-rail--left" aria-hidden="true">
+        <span class="feedback-rail-line"></span>
+        <span>Pinned note</span>
+      </div>
+
+      <div class="feedback-composition">
+        <div class="fb-paper-stage">
+          <div class="fb-scene" id="feedback-scene">
+            <div class="fb-sheet-back" aria-hidden="true">
+              <span class="fb-sheet-watermark">im.</span>
+            </div>
+            <div class="fb-deck" id="feedback-deck">
+              {reviews.map((review, index) => {
+                const isLast = index === reviews.length - 1;
+                const isActive = index === 0;
+                return (
+                  <article
+                    class:list={["fb-card", { "is-active": isActive }]}
+                    data-review-index={index}
+                    aria-roledescription="review"
+                    aria-label={`Review ${index + 1} of ${reviews.length}`}
+                    aria-hidden={isActive ? "false" : "true"}
+                    inert={!isActive}
+                  >
+                    <span class="fb-quote-mark fb-quote-mark--open" aria-hidden="true">&ldquo;</span>
+                    <div class="fb-card-content">
+                      <header class="fb-card-meta">
+                        <span class="fb-card-label">{review.label}</span>
+                        <span class="fb-card-counter">{pad(index + 1)} / {pad(reviews.length)}</span>
+                      </header>
+                      <blockquote class="fb-card-quote">
+                        {review.quote.map((paragraph) => <p>{paragraph}</p>)}
+                      </blockquote>
+                      <footer class="fb-card-foot">
+                        <span class="fb-attribution">
+                          <span class="fb-card-name">{review.name}</span>
+                          {review.role && <span class="fb-card-role">{review.role}</span>}
+                        </span>
+                        <span class="fb-card-turn" aria-hidden="true">
+                          {isLast ? "Previous review" : "Next review"}
+                          <svg class="icon" aria-hidden="true"><use href={isLast ? "#i-arrow-left" : "#i-arrow-right"} /></svg>
+                        </span>
+                      </footer>
+                    </div>
+                    <span class="fb-quote-mark fb-quote-mark--close" aria-hidden="true">&rdquo;</span>
+                    <button
+                      class="fb-card-hit"
+                      type="button"
+                      aria-label={isLast ? "Show previous review" : "Show next review"}
+                      tabindex={isActive ? 0 : -1}
+                    ></button>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+          <div class="fb-pin" aria-hidden="true">
+            <span class="fb-pin-head"></span>
+            <span class="fb-pin-needle"></span>
+          </div>
+        </div>
+
+        <div class="fb-controls">
+          <p class="fb-controls-hint">Click the note to let it fall</p>
+          <div class="fb-controls-main">
+            <button class="fb-nav-btn" id="feedback-prev" type="button" aria-label="Show previous review">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-left" /></svg>
+            </button>
+            <div class="fb-indicators" id="feedback-indicators" role="group" aria-label="Choose a review">
+              {reviews.map((review, index) => (
+                <button
+                  class="fb-dot"
+                  type="button"
+                  data-review-target={index}
+                  aria-label={`Show review ${index + 1}: ${review.name}`}
+                  aria-current={index === 0 ? "true" : undefined}
+                >
+                  <span aria-hidden="true"></span>
+                </button>
+              ))}
+            </div>
+            <button class="fb-nav-btn" id="feedback-next" type="button" aria-label="Show next review">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+            </button>
+          </div>
+          <p class="fb-live" id="feedback-live" role="status" aria-live="polite">Review 1 of {reviews.length}, 01 / {pad(reviews.length)}: {reviews[0].name}.</p>
+        </div>
+      </div>
+
+      <div class="feedback-rail feedback-rail--right" aria-hidden="true">
+        <span>Client words</span>
+        <span class="feedback-rail-line"></span>
+      </div>
+    </div>
+  </div>
+</section>

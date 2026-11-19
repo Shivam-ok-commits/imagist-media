@@ -1,0 +1,27 @@
+---
+import { services } from "../../data/services";
+---
+
+<section class="section services" id="services" aria-labelledby="services-title">
+  <div class="shell services-grid">
+    <div class="services-intro reveal">
+      <p class="eyebrow"><span class="eyebrow-num">02</span> Our Services</p>
+      <h2 class="services-title" id="services-title">Everything Your Brand<br />Needs to <em>Stand Out.</em></h2>
+      <p class="services-copy">We combine creativity and strategy to help brands build their identity, connect with their audience, and grow digitally.</p>
+      <svg class="icon star services-star" aria-hidden="true"><use href="#i-star" /></svg>
+    </div>
+
+    <ul class="services-list reveal" style="--d:.08s">
+      {services.map((service) => (
+        <li>
+          <a class="service" href="#contact" data-service={service.value}>
+            <svg class="icon service-icon" aria-hidden="true"><use href={`#${service.icon}`} /></svg>
+            <span class="service-num">{service.number}</span>
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

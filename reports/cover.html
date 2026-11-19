@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 210mm; height: 297mm; overflow: hidden;
+    background: #0A111F; color: #FFFFFF;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .cover {
+    position: relative; width: 210mm; height: 297mm;
+    padding: 17mm 17mm 15mm; overflow: hidden;
+    background:
+      radial-gradient(120mm 120mm at 94% 4%, rgba(228, 87, 46, 0.42), transparent 62%),
+      radial-gradient(105mm 105mm at 2% 98%, rgba(14, 124, 102, 0.30), transparent 60%),
+      #0A111F;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 13mm 13mm;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent 78%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent 78%);
+  }
+  .orb {
+    position: absolute; width: 128mm; height: 128mm; border-radius: 50%;
+    right: -38mm; top: 54mm; border: 1px solid rgba(255,255,255,0.16);
+  }
+  .orb::before {
+    content: ""; position: absolute; inset: 15mm; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.10);
+  }
+  .orb::after {
+    content: ""; position: absolute; inset: 30mm; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgba(255,107,53,0.55), rgba(255,107,53,0.06) 58%, transparent 72%);
+    filter: blur(2mm);
+  }
+  .top {
+    position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.16); padding-bottom: 4mm;
+  }
+  .brand { font-size: 8pt; letter-spacing: 0.22em; font-weight: 700; }
+  .brand span { color: #FF8A5B; }
+  .top .meta { font-size: 7pt; letter-spacing: 0.14em; color: rgba(255,255,255,0.62); text-transform: uppercase; }
+  .hero { position: relative; z-index: 2; margin-top: 33mm; }
+  .kicker {
+    font-size: 7.2pt; letter-spacing: 0.22em; text-transform: uppercase;
+    color: #FF8A5B; font-weight: 700; margin-bottom: 5mm;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 66pt; line-height: 0.9; letter-spacing: -0.035em;
+    font-weight: 400; margin: 0;
+  }
+  h1 span { color: #FF6B35; }
+  .rule { width: 22mm; height: 1.2mm; background: #FF6B35; margin: 11mm 0 8mm; }
+  .client { font-family: Georgia, "Times New Roman", serif; font-size: 19pt; line-height: 1.2; letter-spacing: -0.01em; }
+  .client small { display: block; font-family: "Segoe UI", Arial, sans-serif; font-size: 8.4pt; letter-spacing: 0.02em; color: rgba(255,255,255,0.62); margin-top: 2.4mm; }
+  .stats {
+    position: absolute; left: 17mm; right: 17mm; bottom: 43mm; z-index: 2;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm;
+    border-top: 1px solid rgba(255,255,255,0.16); padding-top: 5mm;
+  }
+  .stat b { display: block; font-family: Georgia, serif; font-size: 23pt; font-weight: 400; line-height: 1; color: #FFFFFF; }
+  .stat span { display: block; font-size: 6.9pt; line-height: 1.4; color: rgba(255,255,255,0.58); margin-top: 2mm; padding-right: 2mm; }
+  .bottom {
+    position: absolute; left: 17mm; right: 17mm; bottom: 15mm; z-index: 2;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    font-size: 7.2pt; color: rgba(255,255,255,0.52); letter-spacing: 0.02em;
+  }
+  .bottom b { color: rgba(255,255,255,0.9); font-weight: 600; }
+  .bottom .right { text-align: right; }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div class="grid"></div>
+    <div class="orb"></div>
+
+    <div class="top">
+      <div class="brand">IMAGIST <span>MEDIA</span></div>
+      <div class="meta">Client report &middot; 2026</div>
+    </div>
+
+    <div class="hero">
+      <div class="kicker">Search engine optimization</div>
+      <h1>SEO<br>Audit<span>.</span></h1>
+      <div class="rule"></div>
+      <div class="client">
+        Partap World School
+        <small>partapworldschool.edu.in &middot; Pathankot, Punjab</small>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>1,096</b><span>index-bloating attachment URLs</span></div>
+      <div class="stat"><b>15/17</b><span>key pages missing meta descriptions</span></div>
+      <div class="stat"><b>2.05s</b><span>measured time to first byte</span></div>
+      <div class="stat"><b>77%</b><span>of the sitemap is attachments</span></div>
+    </div>
+
+    <div class="bottom">
+      <div>Prepared for <b>Partap World School</b><br>Public-site review &middot; 30 October 2026</div>
+      <div class="right">Prepared by <b>Imagist Media</b><br>SEO &amp; performance diagnostics</div>
+    </div>
+  </div>
+</body>
+</html>

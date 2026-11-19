@@ -1,0 +1,55 @@
+---
+import type { VisionItem } from "../../types/content";
+
+const vision: VisionItem[] = [
+  {
+    number: "01",
+    title: "Our Vision",
+    description:
+      "To help brands stand out, connect with their audiences, and grow in an ever-evolving digital world.",
+  },
+  {
+    number: "02",
+    title: "Our Approach",
+    description: "Creative ideas. Clear strategy. Consistent execution.",
+  },
+  {
+    number: "03",
+    title: "Our Promise",
+    description: "Work that looks good and works hard — where ideas become impact.",
+  },
+];
+---
+
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="shell">
+    <header class="section-head reveal">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-num">02</span> About Us</p>
+        <h2 class="section-title" id="about-title">
+          <svg class="icon star star--title" aria-hidden="true"><use href="#i-star" /></svg>
+          Creative Minds. Strategic Thinking. Digital Impact.
+        </h2>
+      </div>
+    </header>
+
+    <div class="about-body-grid reveal" style="--delay:.08s">
+      <div class="about-copy">
+        <p>Imagist Media is a creative and social media agency built to help brands establish a stronger digital presence.</p>
+        <p>We bring together creativity, strategy, and storytelling to create content that connects brands with their audiences. From social media management and graphic design to video editing and content creation, we focus on turning ideas into meaningful digital experiences.</p>
+        <p>As a growing agency, we combine fresh perspectives with the skills and experience our team members have gained through their previous work.</p>
+        <p class="about-brand-line">IMAGIST MEDIA — Where Ideas Become Impact.</p>
+      </div>
+
+      <div class="vision-grid">
+        {vision.map((item) => (
+          <div class="vision">
+            <span class="vision-num">{item.number}</span>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

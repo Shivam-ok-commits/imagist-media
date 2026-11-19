@@ -1,0 +1,103 @@
+---
+import "../styles/fonts.css";
+import "../styles/global.css";
+import IconSprite from "../components/layout/IconSprite.astro";
+import { site } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  includeScripts?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+  noindex = false,
+  includeScripts = true,
+  jsonLd,
+} = Astro.props;
+
+const configuredSite = Astro.site ?? new URL(site.url);
+const canonical = noindex ? null : new URL(Astro.url.pathname, configuredSite);
+const ogImage = new URL("/og/imagist-media.jpg", configuredSite);
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  url: configuredSite.href,
+  email: site.email,
+  sameAs: [
+    "https://instagram.com/imagist.media",
+    "https://linkedin.com/company/imagist-media",
+    "https://tiktok.com/@imagist.media",
+    "https://x.com/imagistmedia",
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en" class="js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content={site.themeColor} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta name="generator" content={Astro.generator} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow" />}
+    {canonical && <link rel="canonical" href={canonical.href} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:url" content={canonical?.href ?? configuredSite.href} />
+    <meta property="og:image" content={ogImage.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Imagist Media — creative and social media agency" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage.href} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/manrope-normal-300-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/poppins-normal-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/poppins-italic-300.woff2" as="font" type="font/woff2" crossorigin />
+
+    <noscript>
+      <style>
+        .js .reveal { opacity: 1 !important; transform: none !important; }
+      </style>
+    </noscript>
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />}
+    {
+      !jsonLd && Astro.url.pathname === "/" && (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(organizationSchema).replace(/</g, "\\u003c")}
+        />
+      )
+    }
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="print-header" aria-hidden="true">
+      <p class="print-word">imagist<span>.</span> <em>media</em></p>
+      <span>Creative &amp; Social Media Agency</span>
+    </div>
+
+    <IconSprite />
+    <slot />
+
+    {includeScripts && <script>import "../scripts/main";</script>}
+  </body>
+</html>

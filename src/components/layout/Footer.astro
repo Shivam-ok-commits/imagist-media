@@ -1,0 +1,36 @@
+---
+import { footerNav, socialLinks } from "../../data/site";
+---
+
+<footer class="site-footer">
+  <div class="shell footer-top">
+    <div class="footer-brand">
+      <span class="footer-word" aria-hidden="true">Imagist <b>Media</b></span>
+      <span class="footer-sub">Creative &amp; Social Media Agency</span>
+      <p class="footer-tagline">Creative Ideas. Strategic Execution.</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer">
+      {footerNav.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+
+    <div class="footer-socials" role="group" aria-label="Social media">
+      {socialLinks.map((social) => (
+        <a
+          class="social-link"
+          href={social.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Imagist Media on ${social.label}`}
+        >
+          <svg class="icon" aria-hidden="true"><use href={`#${social.icon}`} /></svg>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <div class="shell footer-bottom">
+    <p>&copy; 2026 Imagist Media. All rights reserved.</p>
+    <svg class="icon footer-orn" aria-hidden="true"><use href="#i-star" /></svg>
+  </div>
+</footer>

@@ -1,0 +1,101 @@
+---
+import { getImage } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import { videos } from "../data/videos";
+
+const pad = (value: number) => String(value).padStart(2, "0");
+const videoCount = pad(videos.length);
+const videoLabel = videos.length === 1 ? "video" : "videos";
+const year = videos[0]?.year ?? "2026";
+
+const posterUrls = new Map<string, string>();
+
+for (const video of videos) {
+  const poster = await getImage({
+    src: video.poster,
+    width: Math.min(video.poster.width, 900),
+    format: "webp",
+    quality: 80,
+  });
+  posterUrls.set(video.id, poster.src);
+}
+---
+
+<BaseLayout
+  title="Video Work — Imagist Media"
+  description="Watch Imagist Media's video work — brand films, showroom reels and event promos for clients across industries."
+>
+  <Header />
+  <main id="main">
+    <section class="video-page-hero" aria-labelledby="video-page-title">
+      <div class="shell video-page-inner">
+        <div>
+          <p class="eyebrow">
+            <svg class="icon star" aria-hidden="true"><use href="#i-star" /></svg>
+            Video Work
+          </p>
+          <h1 class="video-page-title" id="video-page-title">Past work in <em>motion.</em></h1>
+        </div>
+
+        <div class="video-page-aside">
+          <p class="video-page-lead">Brand films, showroom reels and event promos. Watch each piece here, with the story behind it below.</p>
+          <div class="video-page-meta">
+            <span>{videoCount} {videoLabel}</span>
+            <span>{year}</span>
+            <a class="video-page-back" href="/#work">
+              Selected projects
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="video-archive" aria-label="All video work">
+      <div class="shell">
+        <div class="video-archive-grid">
+          {videos.map((video, index) => (
+            <article class="video-entry reveal" id={video.id} aria-labelledby={`${video.id}-title`}>
+              <div class="video-entry-media">
+                <video
+                  controls
+                  playsinline
+                  preload="none"
+                  poster={posterUrls.get(video.id)}
+                  aria-label={video.title}
+                >
+                  <source src={video.src} type="video/mp4" />
+                  Your browser does not support the video element. You can <a href={video.src}>download the video</a> instead.
+                </video>
+              </div>
+
+              <div class="video-entry-copy">
+                <div class="video-entry-top">
+                  <span class="video-entry-num">{pad(index + 1)}</span>
+                  <span class="video-entry-cat">{video.category}</span>
+                  <span class="video-entry-duration">{video.duration} · {video.year}</span>
+                </div>
+                <h2 class="video-entry-title" id={`${video.id}-title`}>{video.title}</h2>
+                <p class="video-entry-description">{video.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div class="video-page-cta reveal">
+          <div>
+            <p class="video-page-cta-kicker">Have a project in mind?</p>
+            <p class="video-page-cta-title">Let&rsquo;s make something worth watching.</p>
+          </div>
+          <a class="btn-outline" href="/#contact">
+            Start a project
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

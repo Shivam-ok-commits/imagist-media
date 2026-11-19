@@ -1,0 +1,133 @@
+---
+import { Image } from "astro:assets";
+import ProjectCard from "../ui/ProjectCard.astro";
+import {
+  buildProjectModalData,
+  categoryMeta,
+  filterCounts,
+  projectsByCategory,
+} from "../../data/projects";
+import type { PortfolioCategory } from "../../types/content";
+
+import visualSocial from "../../assets/images/portfolio/social-media-01.jpg";
+import visualGraphic03 from "../../assets/images/portfolio/graphic-design-03.jpg";
+import visualGraphic02 from "../../assets/images/portfolio/graphic-design-02.jpg";
+
+const categories: PortfolioCategory[] = ["graphic", "social", "branding"];
+const pad = (value: number) => String(value).padStart(2, "0");
+
+const modalJson = JSON.stringify(await buildProjectModalData()).replace(/</g, "\\u003c");
+---
+
+<section class="portfolio" id="work" aria-labelledby="portfolio-title">
+  <div class="shell portfolio-shell">
+    <div class="portfolio-hero reveal">
+      <div class="portfolio-hero-copy">
+        <p class="portfolio-eyebrow"><span aria-hidden="true">✦</span> OUR PORTFOLIO</p>
+        <h2 class="portfolio-title" id="portfolio-title">IDEAS<br />THAT CREATE<br /><em>IMPACT.</em></h2>
+        <p class="portfolio-lead">A collection of our team&rsquo;s finest creative work — designs, campaigns, and social media concepts crafted to help brands stand out.</p>
+      </div>
+
+      <div class="portfolio-visual" aria-hidden="true">
+        <figure class="pv-card pv-card--back">
+          <Image
+            src={visualSocial}
+            alt=""
+            widths={[360, 480, 640, 800, 1200]}
+            sizes="(max-width: 760px) 70vw, 26vw"
+            loading="lazy"
+            quality={76}
+          />
+        </figure>
+        <figure class="pv-card pv-card--front">
+          <Image
+            src={visualGraphic03}
+            alt=""
+            widths={[360, 480, 640, 800, 1200]}
+            sizes="(max-width: 760px) 60vw, 22vw"
+            loading="lazy"
+            quality={76}
+          />
+        </figure>
+        <div class="pv-laptop">
+          <div class="pv-screen">
+            <Image
+              src={visualGraphic02}
+              alt=""
+              widths={[360, 480, 640, 800, 1200]}
+              sizes="(max-width: 760px) 70vw, 30vw"
+              loading="lazy"
+              quality={76}
+            />
+          </div>
+          <span class="pv-base"></span>
+        </div>
+        <p class="pv-caption">Selected portfolio work</p>
+      </div>
+
+      <ul class="portfolio-descriptors" aria-label="Disciplines">
+        <li>Creative Design</li>
+        <li>Social Media</li>
+        <li>Brand Identity</li>
+        <li>Content Strategy</li>
+      </ul>
+    </div>
+
+    <div class="portfolio-intro-foot reveal">
+      <span class="pf-scroll">
+        <span class="pf-scroll-line" aria-hidden="true"></span>
+        Scroll to explore
+        <svg class="icon" aria-hidden="true"><use href="#i-chev" /></svg>
+      </span>
+      <span class="pf-scroll-note">9 selected projects — 2026</span>
+    </div>
+  </div>
+
+  <div class="portfolio-filter-wrap">
+    <div class="shell portfolio-filterbar">
+      <div class="pf-filters" role="group" aria-label="Filter portfolio projects">
+        <button class="pf-filter is-active" type="button" data-filter="all" data-count={filterCounts.all} aria-pressed="true">All work <span class="pf-filter-count">{pad(filterCounts.all)}</span></button>
+        <span class="pf-sep" aria-hidden="true"></span>
+        <button class="pf-filter" type="button" data-filter="graphic" data-count={filterCounts.graphic} aria-pressed="false">Graphic design <span class="pf-filter-count">{pad(filterCounts.graphic)}</span></button>
+        <span class="pf-sep" aria-hidden="true"></span>
+        <button class="pf-filter" type="button" data-filter="social" data-count={filterCounts.social} aria-pressed="false">Social media <span class="pf-filter-count">{pad(filterCounts.social)}</span></button>
+        <span class="pf-sep" aria-hidden="true"></span>
+        <button class="pf-filter" type="button" data-filter="branding" data-count={filterCounts.branding} aria-pressed="false">Branding &amp; identity <span class="pf-filter-count">{pad(filterCounts.branding)}</span></button>
+      </div>
+      <svg class="pf-filter-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+        <path d="M4 7h9M17 7h3M4 17h4M12 17h8"></path>
+        <circle cx="15" cy="7" r="2"></circle>
+        <circle cx="10" cy="17" r="2"></circle>
+      </svg>
+    </div>
+  </div>
+
+  <div class="shell portfolio-shell">
+    <div class="portfolio-blocks" id="portfolio-blocks">
+      {categories.map((category, index) => {
+        const items = projectsByCategory(category);
+        const number = `0${index + 1}`;
+        return (
+          <section class="portfolio-block reveal" data-category={category} aria-labelledby={`pf-${category}-title`}>
+            <header class="pf-block-head">
+              <div class="pf-block-title">
+                <span class="pf-num">{number}</span>
+                <h3 id={`pf-${category}-title`}>{categoryMeta[category].title}</h3>
+              </div>
+              <p class="pf-block-note">{categoryMeta[category].note}</p>
+              <span class="pf-count">{pad(items.length)} Projects</span>
+            </header>
+            <div class="pf-grid">
+              {items.map((project) => <ProjectCard project={project} />)}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+
+    <p class="portfolio-disclaimer">Selected portfolio work. No campaign results or performance metrics are claimed.</p>
+    <p class="pf-live" id="pf-live" role="status" aria-live="polite"></p>
+  </div>
+
+  <script type="application/json" id="project-modal-data" is:inline set:html={modalJson}></script>
+</section>
