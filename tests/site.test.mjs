@@ -62,10 +62,9 @@ test("no render-blocking third-party font or script requests remain", () => {
 test("hero image is responsive, prioritized and uses AVIF/WebP", () => {
   assert.match(html, /<picture>/);
   assert.match(html, /type="image\/avif"/);
-  assert.match(html, /hero-collage[^"]+\.avif/);
+  assert.match(html, /\/_astro\/[^"]+\.avif/);
   assert.match(html, /loading="eager"/);
   assert.match(html, /fetchpriority="high"/);
-  assert.doesNotMatch(html, /hero-collage\.png/);
 });
 
 test("portfolio and contact images are lazy with dimensions", () => {

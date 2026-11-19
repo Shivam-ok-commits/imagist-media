@@ -11,6 +11,11 @@ import branding01 from "../assets/images/portfolio/branding-01.jpg";
 import branding02 from "../assets/images/portfolio/branding-02.jpg";
 import branding03 from "../assets/images/portfolio/branding-03.jpg";
 
+import graphic02Portrait from "../assets/images/portfolio/graphic-design-02-portrait.jpg";
+import social01Portrait from "../assets/images/portfolio/social-media-01-portrait.jpg";
+import social03Portrait from "../assets/images/portfolio/social-media-03-portrait.jpg";
+import branding01Portrait from "../assets/images/portfolio/branding-01-portrait.jpg";
+
 export const projects: Project[] = [
   {
     id: "g4",
@@ -34,6 +39,7 @@ export const projects: Project[] = [
     id: "g5",
     title: "Rables-DSR — Pharmaceutical Packaging",
     image: graphic02,
+    portraitImage: graphic02Portrait,
     alt: "Rables-DSR pharmaceutical carton by Rubasca with a coral gradient front panel and a blister pack mockup",
     category: "graphic",
     categoryTitle: "Graphic Design",
@@ -68,6 +74,7 @@ export const projects: Project[] = [
     id: "s1",
     title: "Casa Verde — Hospitality Feed",
     image: social01,
+    portraitImage: social01Portrait,
     alt: "Casa Verde hospitality Instagram feed concept with a nine-post olive and cream grid",
     category: "social",
     categoryTitle: "Social Media",
@@ -102,6 +109,7 @@ export const projects: Project[] = [
     id: "s3",
     title: "Northfield — Education Content",
     image: social03,
+    portraitImage: social03Portrait,
     alt: "Northfield education content system concept with burgundy and cream social posts",
     category: "social",
     categoryTitle: "Social Media",
@@ -119,6 +127,7 @@ export const projects: Project[] = [
     id: "b1",
     title: "Marea — Resort Identity",
     image: branding01,
+    portraitImage: branding01Portrait,
     alt: "Marea resort brand identity board with a monogram, colour palette and typography",
     category: "branding",
     categoryTitle: "Branding & Identity",

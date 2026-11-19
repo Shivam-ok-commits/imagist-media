@@ -1,5 +1,6 @@
 ---
-import artCase from "../../assets/images/art-case-2.svg?url";
+import { Image } from "astro:assets";
+import brandLogo from "../../assets/images/imagist-logo.jpg";
 ---
 
 <section class="section case-study" id="case-imagist" aria-labelledby="case-study-title">
@@ -40,8 +41,16 @@ import artCase from "../../assets/images/art-case-2.svg?url";
         <p class="study-lede">Building a digital identity through <em>creativity</em> &amp; <em>strategy</em>.</p>
       </div>
       <figure class="study-art">
-        <img src={artCase} alt="Burgundy arch composition with a rose gradient panel and fine gold outline" width="600" height="700" loading="lazy" decoding="async" />
-        <figcaption>Visual direction study — burgundy arch</figcaption>
+        <Image
+          src={brandLogo}
+          alt="The Imagist Media brand mark: a hand-drawn eye inside a stamp-like dark square above the hand-lettered iMAGIST wordmark on a cream ground"
+          widths={[480, 640, 840]}
+          sizes="(max-width: 1024px) 420px, 330px"
+          loading="lazy"
+          decoding="async"
+          quality={80}
+        />
+        <figcaption>Imagist Media — brand mark</figcaption>
       </figure>
     </div>
 

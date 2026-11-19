@@ -5950,6 +5950,8 @@ picture {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Teaser artwork carries its own baked-in title band; bias the crop toward it */
+  object-position: 50% 85%;
   transition: transform 0.7s var(--ease);
 }
 
@@ -6405,6 +6407,11 @@ body.vm-open {
 @media (max-width: 760px) {
   .cinema-teasers {
     grid-template-columns: 1fr;
+  }
+
+  /* Stacked teasers get wider than 16:9; extra height keeps the baked-in titles legible */
+  .cinema-teaser {
+    min-height: clamp(150px, 42vw, 220px);
   }
 
   .cinema-ticker {

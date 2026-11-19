@@ -6,6 +6,8 @@ export interface Project {
   id: string;
   title: string;
   image: ImageMetadata;
+  /** Optional portrait (4:5) companion used where the layout crops tall, e.g. the featured grid */
+  portraitImage?: ImageMetadata;
   alt: string;
   category: PortfolioCategory;
   categoryTitle: string;
