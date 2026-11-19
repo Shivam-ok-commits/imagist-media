@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#4A1220"/>
+      <stop offset="1" stop-color="#1B050C"/>
+    </radialGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#C98F8A" stop-opacity="0.9"/>
+      <stop offset="0.65" stop-color="#8E3A46" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#57182A" stop-opacity="0.9"/>
+    </linearGradient>
+    
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  </defs>
+
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="300" r="286" fill="none" stroke="#C9A227" stroke-opacity="0.35"/>
+  <circle cx="300" cy="300" r="262" fill="none" stroke="#C9A227" stroke-opacity="0.14"/>
+
+  <g transform="translate(300 300)">
+    
+      <g transform="rotate(0)">
+        <ellipse cx="0" cy="-128" rx="46" ry="116" fill="url(#petal)" opacity="0.95"/>
+        <ellipse cx="0" cy="-128" rx="46" ry="116" fill="none" stroke="#C9A227" stroke-opacity="0.18"/>
+      </g>
+      <g transform="rotate(36)">
+        <ellipse cx="0" cy="-128" rx="46" ry="116" fill="url(#petal)" opacity="0.62"/>
+        <ellipse cx="0" cy="-128" rx="46" ry="116" fill="none" stroke="#C9A227" stroke-opacity="0.18"/>
+      </g>
+      <g transform="rotate(72)">
+        <ellipse cx="0" cy="-128" rx="46" ry="116" fill="url(#petal)" opacity="0.95"/>
+        <ellipse cx="0" cy="-128" rx="46" ry="116" fill="none" stroke="#C9A227" stroke-opacity="0.18"/>
+      </g>
+      <g transform="rotate(108)">
+        <ellipse cx="0" cy="-128" rx="46" ry="116" fill="url(#petal)" opacity="0.62"/>
+        <ellipse cx="0" cy="-128" rx="46" ry="116" fill="none" stroke="#C9A227" stroke-opacity="0.18"/>
+      </g>
+      <g transform="rotate(144)">
+        <ellipse cx="0" cy="-128" rx="46" ry="116" fill="url(#petal)" opacity="0.95"/>
+        <ellipse cx="0" cy="-128" rx="46" ry="116" fill="none" stroke="#C9A227" stroke-opacity="0.18"/>
+      </g>
+      <g transform="rotate(180)">
+        <ellipse cx="0" cy="-128" rx="46" ry="116" fill="url(#petal)" opacity="0.62"/>
+        <ellipse cx="0" cy="-128" rx="46" ry="116" fill="none" stroke="#C9A227" stroke-opacity="0.18"/>
+      </g>
+      <g transform="rotate(216)">
+        <ellipse cx="0" cy="-128" rx="46" ry="116" fill="url(#petal)" opacity="0.95"/>
+        <ellipse cx="0" cy="-128" rx="46" ry="116" fill="none" stroke="#C9A227" stroke-opacity="0.18"/>
+      </g>
+      <g transform="rotate(252)">
+        <ellipse cx="0" cy="-128" rx="46" ry="116" fill="url(#petal)" opacity="0.62"/>
+        <ellipse cx="0" cy="-128" rx="46" ry="116" fill="none" stroke="#C9A227" stroke-opacity="0.18"/>
+      </g>
+      <g transform="rotate(288)">
+        <ellipse cx="0" cy="-128" rx="46" ry="116" fill="url(#petal)" opacity="0.95"/>
+        <ellipse cx="0" cy="-128" rx="46" ry="116" fill="none" stroke="#C9A227" stroke-opacity="0.18"/>
+      </g>
+      <g transform="rotate(324)">
+        <ellipse cx="0" cy="-128" rx="46" ry="116" fill="url(#petal)" opacity="0.62"/>
+        <ellipse cx="0" cy="-128" rx="46" ry="116" fill="none" stroke="#C9A227" stroke-opacity="0.18"/>
+      </g>
+    
+      <g transform="rotate(18)">
+        <ellipse cx="0" cy="-86" rx="28" ry="76" fill="#7C2C3C" opacity="0.55"/>
+      </g>
+      <g transform="rotate(54)">
+        <ellipse cx="0" cy="-86" rx="28" ry="76" fill="#7C2C3C" opacity="0.55"/>
+      </g>
+      <g transform="rotate(90)">
+        <ellipse cx="0" cy="-86" rx="28" ry="76" fill="#7C2C3C" opacity="0.55"/>
+      </g>
+      <g transform="rotate(126)">
+        <ellipse cx="0" cy="-86" rx="28" ry="76" fill="#7C2C3C" opacity="0.55"/>
+      </g>
+      <g transform="rotate(162)">
+        <ellipse cx="0" cy="-86" rx="28" ry="76" fill="#7C2C3C" opacity="0.55"/>
+      </g>
+      <g transform="rotate(198)">
+        <ellipse cx="0" cy="-86" rx="28" ry="76" fill="#7C2C3C" opacity="0.55"/>
+      </g>
+      <g transform="rotate(234)">
+        <ellipse cx="0" cy="-86" rx="28" ry="76" fill="#7C2C3C" opacity="0.55"/>
+      </g>
+      <g transform="rotate(270)">
+        <ellipse cx="0" cy="-86" rx="28" ry="76" fill="#7C2C3C" opacity="0.55"/>
+      </g>
+      <g transform="rotate(306)">
+        <ellipse cx="0" cy="-86" rx="28" ry="76" fill="#7C2C3C" opacity="0.55"/>
+      </g>
+      <g transform="rotate(342)">
+        <ellipse cx="0" cy="-86" rx="28" ry="76" fill="#7C2C3C" opacity="0.55"/>
+      </g>
+    <circle r="42" fill="#C9A227" opacity="0.9"/>
+    <circle r="26" fill="#E4CAC3" opacity="0.85"/>
+    <circle r="42" fill="none" stroke="#E4CAC3" stroke-opacity="0.4"/>
+  </g>
+
+  
+  <path transform="translate(300 34)" fill="#C9A227" fill-opacity="0.9"
+        d="M0 -12 C1.44 -1.44 1.44 -1.44 12 0
+           C1.44 1.44 1.44 1.44 0 12
+           C-1.44 1.44 -1.44 1.44 -12 0
+           C-1.44 -1.44 -1.44 -1.44 0 -12 Z"/>
+  
+  <path transform="translate(300 566)" fill="#C9A227" fill-opacity="0.9"
+        d="M0 -12 C1.44 -1.44 1.44 -1.44 12 0
+           C1.44 1.44 1.44 1.44 0 12
+           C-1.44 1.44 -1.44 1.44 -12 0
+           C-1.44 -1.44 -1.44 -1.44 0 -12 Z"/>
+  
+  <rect width="100%" height="100%" filter="url(#grain)" opacity="0.16" style="mix-blend-mode:overlay"/>
+</svg>
