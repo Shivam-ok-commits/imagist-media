@@ -6,15 +6,15 @@ const pad = (value: number) => String(value).padStart(2, "0");
 
 <section class="feedback" id="client-feedback" aria-labelledby="feedback-title">
   <div class="shell feedback-shell">
-    <header class="feedback-head reveal">
-      <div class="feedback-head-copy">
-        <p class="eyebrow"><span class="eyebrow-num">06</span> Client Feedback</p>
-        <h2 class="feedback-title" id="feedback-title">
-          <span>Good work.</span>
-          <span class="feedback-title-alt"><em>Real partnerships.</em></span>
-        </h2>
+    <header class="section-head reveal">
+      <div class="section-head-top">
+        <p class="eyebrow"><span class="eyebrow-num">07</span> Client Feedback</p>
+        <span class="section-meta">{pad(reviews.length)} notes / 2026</span>
       </div>
-      <p class="feedback-support">&ldquo;Meaningful collaborations, built on trust, creativity, and a shared ambition to do better.&rdquo;</p>
+      <div class="section-head-main">
+        <h2 class="section-title" id="feedback-title">Good work. <em>Real partnerships.</em></h2>
+        <p class="section-note">&ldquo;Meaningful collaborations, built on trust, creativity, and a shared ambition to do better.&rdquo;</p>
+      </div>
     </header>
 
     <div class="feedback-stage reveal" style="--d:.08s">

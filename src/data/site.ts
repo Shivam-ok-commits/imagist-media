@@ -5,7 +5,7 @@ export const site = {
   title: "Imagist Media — Creative & Social Media Agency",
   description:
     "Imagist Media is a creative and social media agency. We bring together creativity, strategy, and storytelling to create content that connects brands with their audiences.",
-  email: "hello@imagist.media",
+  email: "imagistmedia@gmail.com",
   location: "Remote-first, worldwide",
   themeColor: "#350A15",
   url: "https://imagist.media",
@@ -24,6 +24,7 @@ export const footerNav: NavLink[] = [
   { label: "Work", href: "/#work" },
   { label: "Process", href: "/#approach" },
   { label: "Video Work", href: "/video-work" },
+  { label: "MORVÉ Story", href: "/work/morve" },
   { label: "Services", href: "/#services" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },

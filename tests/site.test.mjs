@@ -105,21 +105,6 @@ test("local asset references exist in the production output", () => {
   }
 });
 
-test("project drawer data is valid JSON and covers every project", () => {
-  const match = html.match(
-    /<script type="application\/json" id="project-modal-data">([\s\S]*?)<\/script>/
-  );
-  assert.ok(match, "project modal data is missing");
-  const data = JSON.parse(match[1]);
-  assert.equal(Object.keys(data).length, 9);
-  for (const project of Object.values(data)) {
-    assert.ok(project.title);
-    assert.ok(project.img);
-    assert.ok(project.srcset);
-    assert.ok(Array.isArray(project.deliverables));
-  }
-});
-
 test("video work page lists every video with a player and description", () => {
   assert.ok(videoPageHtml, "dist/video-work/index.html is missing");
   assert.equal((videoPageHtml.match(/<h1\b/g) ?? []).length, 1);

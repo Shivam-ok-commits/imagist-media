@@ -1,19 +1,24 @@
-<section class="strip" aria-label="Studio information">
-  <div class="shell strip-grid">
-    <div class="strip-cell reveal">
-      <span class="strip-label">Based in</span>
-      <span class="strip-value">Remote-first, worldwide</span>
+---
+import { site } from "../../data/site";
+---
+
+<section class="info-strip" aria-label="Studio information">
+  <div class="shell info-strip-grid">
+    <div class="info-cell reveal">
+      <span class="info-label">Based in</span>
+      <span class="info-value">{site.location}</span>
     </div>
-    <div class="strip-cell reveal" style="--d:.06s">
-      <span class="strip-label">Available for</span>
-      <span class="strip-value">Retainers &amp; project work</span>
+    <div class="info-cell reveal" style="--d:.05s">
+      <span class="info-label">Available for</span>
+      <span class="info-value">Retainers &amp; project work</span>
     </div>
-    <div class="strip-cell strip-cell--sign reveal" style="--d:.12s">
-      <span class="strip-signature">imagist</span>
+    <div class="info-cell info-cell--sign reveal" style="--d:.1s">
+      <span class="info-signature" aria-hidden="true">imagist</span>
+      <span class="info-label">Independent studio</span>
     </div>
-    <div class="strip-cell reveal" style="--d:.18s">
-      <span class="strip-label">The studio</span>
-      <span class="strip-value">Turning attention into meaningful digital experiences.</span>
+    <div class="info-cell reveal" style="--d:.15s">
+      <span class="info-label">Say hello</span>
+      <a class="info-mail" href={`mailto:${site.email}`}>{site.email}</a>
     </div>
   </div>
 </section>

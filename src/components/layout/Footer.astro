@@ -1,36 +1,46 @@
 ---
-import { footerNav, socialLinks } from "../../data/site";
+import { footerNav, site, socialLinks } from "../../data/site";
 ---
 
 <footer class="site-footer">
   <div class="shell footer-top">
     <div class="footer-brand">
-      <span class="footer-word" aria-hidden="true">Imagist <b>Media</b></span>
-      <span class="footer-sub">Creative &amp; Social Media Agency</span>
-      <p class="footer-tagline">Creative Ideas. Strategic Execution.</p>
+      <a class="footer-logo" href="/">Imagist <span>Media</span></a>
+      <p class="footer-sub">Creative &amp; Social Media Agency</p>
+      <p class="footer-tagline">Creative ideas. Strategic execution.</p>
     </div>
 
     <nav class="footer-nav" aria-label="Footer">
       {footerNav.map((link) => <a href={link.href}>{link.label}</a>)}
     </nav>
 
-    <div class="footer-socials" role="group" aria-label="Social media">
-      {socialLinks.map((social) => (
-        <a
-          class="social-link"
-          href={social.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Imagist Media on ${social.label}`}
-        >
-          <svg class="icon" aria-hidden="true"><use href={`#${social.icon}`} /></svg>
-        </a>
-      ))}
+    <div class="footer-contact">
+      <p class="footer-label">Start a project</p>
+      <a class="footer-mail" href={`mailto:${site.email}`}>{site.email}</a>
+      <div class="footer-socials" role="group" aria-label="Social media">
+        {socialLinks.map((social) => (
+          <a
+            class="social-link"
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Imagist Media on ${social.label}`}
+          >
+            <svg class="icon" aria-hidden="true"><use href={`#${social.icon}`} /></svg>
+          </a>
+        ))}
+      </div>
+      <p class="footer-location">{site.location}</p>
     </div>
+  </div>
+
+  <div class="shell footer-word-wrap" aria-hidden="true">
+    <span class="footer-word">Imagist Media<span>.</span></span>
   </div>
 
   <div class="shell footer-bottom">
     <p>&copy; 2026 Imagist Media. All rights reserved.</p>
-    <svg class="icon footer-orn" aria-hidden="true"><use href="#i-star" /></svg>
+    <p>Independent creative studio — remote-first.</p>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </div>
 </footer>

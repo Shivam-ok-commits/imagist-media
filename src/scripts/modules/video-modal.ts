@@ -1,38 +1,5 @@
 import { $, $$ } from "../lib/dom";
 
-const TICKER_INTERVAL = 3600;
-
-const initTicker = (): void => {
-  const items = $$<HTMLElement>(".cinema-ticker li");
-  if (items.length < 2) return;
-
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let index = Math.max(0, items.findIndex((item) => item.classList.contains("is-active")));
-  let timer: number | null = null;
-
-  const stop = (): void => {
-    if (timer === null) return;
-    window.clearInterval(timer);
-    timer = null;
-  };
-
-  const start = (): void => {
-    if (timer !== null || reduce.matches) return;
-    timer = window.setInterval(() => {
-      items[index]?.classList.remove("is-active");
-      index = (index + 1) % items.length;
-      items[index]?.classList.add("is-active");
-    }, TICKER_INTERVAL);
-  };
-
-  reduce.addEventListener("change", () => {
-    if (reduce.matches) stop();
-    else start();
-  });
-
-  start();
-};
-
 const initVideoModal = (): void => {
   const modal = $<HTMLDialogElement>("#video-modal");
   const player = $<HTMLVideoElement>("#video-modal-player");
@@ -96,7 +63,6 @@ const initVideoModal = (): void => {
   });
 };
 
-export const initRedesign = (): void => {
-  initTicker();
+export const initFilm = (): void => {
   initVideoModal();
 };

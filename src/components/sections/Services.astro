@@ -3,22 +3,29 @@ import { services } from "../../data/services";
 ---
 
 <section class="section services" id="services" aria-labelledby="services-title">
-  <div class="shell services-grid">
-    <div class="services-intro reveal">
-      <p class="eyebrow"><span class="eyebrow-num">02</span> Our Services</p>
-      <h2 class="services-title" id="services-title">Everything Your Brand<br />Needs to <em>Stand Out.</em></h2>
-      <p class="services-copy">We combine creativity and strategy to help brands build their identity, connect with their audience, and grow digitally.</p>
-      <svg class="icon star services-star" aria-hidden="true"><use href="#i-star" /></svg>
-    </div>
+  <div class="shell">
+    <header class="section-head reveal">
+      <div class="section-head-top">
+        <p class="eyebrow"><span class="eyebrow-num">04</span> Our Services</p>
+        <span class="section-meta">08 disciplines / one team</span>
+      </div>
+      <div class="section-head-main">
+        <h2 class="section-title" id="services-title">Everything your brand needs to <em>stand out.</em></h2>
+        <p class="section-note">
+          We combine creativity and strategy to help brands build their identity, connect with
+          their audience, and grow digitally.
+        </p>
+      </div>
+    </header>
 
-    <ul class="services-list reveal" style="--d:.08s">
+    <ul class="service-list reveal">
       {services.map((service) => (
         <li>
-          <a class="service" href="#contact" data-service={service.value}>
-            <svg class="icon service-icon" aria-hidden="true"><use href={`#${service.icon}`} /></svg>
+          <a class="service-row" href="#contact" data-service={service.value}>
             <span class="service-num">{service.number}</span>
-            <h3>{service.title}</h3>
-            <p>{service.description}</p>
+            <h3 class="service-title">{service.title}</h3>
+            <p class="service-desc">{service.description}</p>
+            <svg class="icon service-icon" aria-hidden="true"><use href={`#${service.icon}`} /></svg>
           </a>
         </li>
       ))}

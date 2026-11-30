@@ -42,20 +42,20 @@ export const services: Service[] = [
     value: "Content Writing",
   },
   {
-    number: "07",
-    title: "Content Strategy",
-    description:
-      "Developing content calendars, creative directions, and campaign ideas aligned with your brand's goals.",
-    icon: "i-compass",
-    value: "Content Strategy",
-  },
-  {
     number: "06",
     title: "Digital Marketing",
     description:
       "Planning digital campaigns and promotional strategies to improve brand visibility and reach the right audience.",
     icon: "i-social",
     value: "Digital Marketing",
+  },
+  {
+    number: "07",
+    title: "Content Strategy",
+    description:
+      "Developing content calendars, creative directions, and campaign ideas aligned with your brand's goals.",
+    icon: "i-compass",
+    value: "Content Strategy",
   },
   {
     number: "08",

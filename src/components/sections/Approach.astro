@@ -2,26 +2,31 @@
 import { processSteps } from "../../data/process";
 ---
 
-<section class="section approach" id="approach" aria-labelledby="approach-title">
+<section class="section process" id="approach" aria-labelledby="approach-title">
   <div class="shell">
     <header class="section-head reveal">
-      <div>
-        <p class="eyebrow"><span class="eyebrow-num">03</span> Our Process</p>
-        <h2 class="section-title" id="approach-title">
-          <svg class="icon star star--title" aria-hidden="true"><use href="#i-star" /></svg>
-          Our approach
-        </h2>
+      <div class="section-head-top">
+        <p class="eyebrow"><span class="eyebrow-num">02</span> Our Process</p>
+        <span class="section-meta">05 stages / one system</span>
       </div>
-      <p class="section-note">Five deliberate stages, from first question to compounding growth.</p>
+      <div class="section-head-main">
+        <h2 class="section-title" id="approach-title">A deliberate way <em>from brief to impact.</em></h2>
+        <p class="section-note">
+          Five deliberate stages, from first question to compounding growth. Every stage has a
+          purpose, an owner and something to show for it.
+        </p>
+      </div>
     </header>
 
-    <ol class="steps reveal">
+    <ol class="process-list reveal">
       {processSteps.map((step) => (
-        <li class="step">
-          <svg class="icon step-icon" aria-hidden="true"><use href={`#${step.icon}`} /></svg>
-          <span class="step-num">{step.number}</span>
-          <h3>{step.title}</h3>
-          <p>{step.description}</p>
+        <li class="process-item">
+          <span class="process-num">{step.number}</span>
+          <div class="process-copy">
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </div>
+          <svg class="icon process-icon" aria-hidden="true"><use href={`#${step.icon}`} /></svg>
         </li>
       ))}
     </ol>

@@ -1,17 +1,32 @@
 ---
+import { Image } from "astro:assets";
+import brandEye from "../../assets/images/imagist-eye.jpg";
 import { primaryNav, site, socialLinks } from "../../data/site";
 
 const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 ---
 
 <header class="site-header" id="site-header">
-  <div class="shell header-inner">
-    <a class="brand" href="/">
-      <span class="brand-word">imagist<span class="brand-dot" aria-hidden="true"></span></span>
-      <span class="brand-sub">media</span>
-    </a>
+  <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+    <div class="nav-main">
+      <div class="nav-top">
+        <a class="brand" href="/">
+          <span class="brand-eye">
+            <Image
+              src={brandEye}
+              alt=""
+              widths={[64, 128]}
+              sizes="52px"
+              loading="lazy"
+              decoding="async"
+              quality={84}
+            />
+          </span>
+          <span class="brand-name">Imagist <b>Media</b></span>
+        </a>
+        <p class="nav-top-note">Independent creative studio<br />Est. 2026 — Remote-first</p>
+      </div>
 
-    <nav class="primary-nav" id="primary-nav" aria-label="Primary">
       <ul class="nav-list">
         {primaryNav.map((link) => (
           <li>
@@ -26,9 +41,27 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
         ))}
       </ul>
 
-      <div class="nav-extra">
+      <p class="nav-footline">
+        <span>Creative direction</span>
+        <span>Content systems</span>
+        <span>Film</span>
+        <span>00 / 08</span>
+      </p>
+    </div>
+
+    <div class="nav-extra">
+      <div class="nav-extra-block">
         <p class="nav-extra-label">Start a project</p>
         <a class="nav-extra-mail" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+
+      <div class="nav-extra-block">
+        <p class="nav-extra-label">Studio</p>
+        <p class="nav-extra-copy">{site.location}<br />Retainers &amp; project work</p>
+      </div>
+
+      <div class="nav-extra-block">
+        <p class="nav-extra-label">Elsewhere</p>
         <div class="nav-socials" role="group" aria-label="Social media">
           {socialLinks.map((social) => (
             <a
@@ -43,21 +76,23 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
           ))}
         </div>
       </div>
-    </nav>
 
-    <a class="btn-outline header-cta" href="/#contact">
-      Let&rsquo;s talk <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
-    </a>
+      <a class="btn-outline nav-cta" href="/#contact">
+        Let&rsquo;s talk <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+      </a>
+    </div>
+  </nav>
 
-    <button
-      class="menu-toggle"
-      id="menu-toggle"
-      type="button"
-      aria-expanded="false"
-      aria-controls="primary-nav"
-      aria-label="Open navigation menu"
-    >
-      <span></span><span></span>
-    </button>
-  </div>
+  <button
+    class="menu-toggle"
+    id="menu-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="primary-nav"
+    aria-label="Open navigation menu"
+  >
+    <span class="menu-toggle-label menu-toggle-label--open">Menu</span>
+    <span class="menu-toggle-label menu-toggle-label--close" aria-hidden="true">Close</span>
+    <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i></span>
+  </button>
 </header>

@@ -79,6 +79,7 @@ const initMenu = (): void => {
     });
 
     if (open) {
+      nav.scrollTop = 0;
       window.setTimeout(() => {
         if (menuOpen) $(".nav-link", nav)?.focus({ preventScroll: true });
       }, 160);
@@ -90,7 +91,9 @@ const initMenu = (): void => {
   toggle?.addEventListener("click", () => setMenu(!menuOpen));
 
   nav?.addEventListener("click", (event) => {
-    if ((event.target as Element).closest("a") && menuOpen) setMenu(false);
+    if ((event.target as Element).closest("a") && menuOpen) {
+      setMenu(false, { returnFocus: true });
+    }
   });
 
   document.addEventListener("keydown", (event) => {

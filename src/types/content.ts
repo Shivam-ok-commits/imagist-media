@@ -1,25 +1,5 @@
 import type { ImageMetadata } from "astro";
 
-export type PortfolioCategory = "graphic" | "social" | "branding";
-
-export interface Project {
-  id: string;
-  title: string;
-  image: ImageMetadata;
-  /** Optional portrait (4:5) companion used where the layout crops tall, e.g. the featured grid */
-  portraitImage?: ImageMetadata;
-  alt: string;
-  category: PortfolioCategory;
-  categoryTitle: string;
-  tag: string;
-  clientCategory: string;
-  containImage?: boolean;
-  overview: string;
-  objective: string;
-  approach: string;
-  deliverables: string[];
-}
-
 export interface VideoWork {
   id: string;
   title: string;

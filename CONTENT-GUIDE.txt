@@ -1,0 +1,233 @@
+==============================================================================
+ IMAGIST MEDIA - CONTENT GUIDE
+ How to add video work and other content to the website
+==============================================================================
+
+Open a terminal in the project folder (the folder containing package.json)
+before running any commands.
+
+QUICK REFERENCE
+------------------------------------------------------------------------------
+ Add video work .......................... npm run new:video
+ Preview the website ..................... npm run dev
+ Build the production site ............... npm run build
+ Check everything before deploying ....... npm run validate
+
+ Video content file ...................... src/data/videos.json
+ Video posters ........................... src/assets/images/video/
+ Video files ............................. public/videos/
+ Client work data (MORVE) ................ src/data/morve.ts
+ Client videos ........................... public/videos/
+ Client posters .......................... src/assets/images/video/
+
+The Selected Work section on the homepage shows only the MORVE client film
+spotlight. There is no separate design / portfolio grid to maintain.
+
+
+==============================================================================
+ 1. ADD NEW VIDEO WORK
+==============================================================================
+
+THE EASY WAY
+------------------------------------------------------------------------------
+1. Put the MP4 in:
+   public/videos/
+
+2. Put the poster image in:
+   src/assets/images/video/
+
+   You can also keep the MP4 and poster anywhere on your computer and paste
+   their full paths when the command asks for them. The command copies them
+   into the correct folders.
+
+3. Run:
+   npm run new:video
+
+4. Answer the prompts:
+   - Video title
+   - Category (default: Brand Film)
+   - Description
+   - MP4 filename or full path
+   - Poster filename or full path
+   - Duration in m:ss (default: 0:30)
+   - Year (default: current year)
+   - Feature this film first on the homepage? (y/N)
+
+5. Preview:
+   npm run dev
+
+6. Before deploying:
+   npm run validate
+
+
+VIDEO GUIDANCE
+------------------------------------------------------------------------------
+- The current archive is designed for vertical 9:16 video.
+- Export web-ready MP4 files. There is no automatic video transcoding.
+- Keep file sizes reasonable. The current videos are roughly 3-5 MB each.
+- Use a 9:16 poster. Around 1080 x 1920 is ideal; the current posters are
+  478 x 850.
+- Supported MP4 type: .mp4
+- Supported poster types: .jpg  .jpeg  .png  .webp
+- Use lowercase filenames with hyphens, not spaces.
+- The homepage film section uses the FIRST video in the list as the large
+  featured film. The guided command can insert the new video first for you.
+- The /video-work page lists every video in the order stored in videos.json.
+- The player uses preload="none", so a video only downloads when a visitor
+  presses play.
+
+
+MANUAL METHOD (NO SCRIPT)
+------------------------------------------------------------------------------
+1. Put the MP4 in public/videos/.
+2. Put the poster in src/assets/images/video/.
+3. Open src/data/videos.json.
+4. Add one object to the array. No import statements are needed.
+
+Template:
+
+  {
+    "id": "atelier-noir-film",
+    "title": "Atelier Noir - Brand Film",
+    "category": "Brand Film",
+    "description": "A short description of the film and what it shows.",
+    "src": "/videos/atelier-noir-film.mp4",
+    "poster": "atelier-noir-film.jpg",
+    "duration": "0:45",
+    "year": "2026"
+  }
+
+Rules:
+- "id" must be unique. Use lowercase letters, numbers and hyphens.
+- "src" is the public URL. The MP4 must be inside public/videos/.
+- "poster" is only the filename inside src/assets/images/video/.
+- The order of objects in the array is the order on /video-work.
+- Put the video you want featured first in the array.
+- Keep the JSON valid: double quotes around words, commas between items,
+  and no comma after the last item in an object or list.
+
+Video field reference:
+
+  id               Unique URL-safe identifier; also used in #links.
+  title            Video title shown in the list, archive and player dialog.
+  category         Short label, e.g. Brand Film, Event Promo, Social Media.
+  description      One or two sentences about the film.
+  src              Public path, e.g. /videos/filename.mp4
+  poster           9:16 image filename in src/assets/images/video/.
+  duration         Display duration, e.g. 0:45
+  year             Display year, e.g. 2026
+
+
+==============================================================================
+ 2. ADD CLIENT WORK (MORVE)
+==============================================================================
+
+The MORVE client story lives at /work/morve and is also summarized in the
+Selected Work section of the homepage.
+
+1. Put the MP4 in public/videos/.
+2. Put a 9:16 poster in src/assets/images/video/.
+3. Add an entry to "rawVideos" in src/data/morve.ts:
+
+  {
+    id: "morve-film-name",
+    title: "MORVE - Film Name",
+    category: "Brand Film",
+    format: "9:16",
+    description: "One or two sentences about what the film shows.",
+    src: "/videos/morve-film-name.mp4",
+    poster: "morve-film-name.jpg",
+    duration: "0:14"
+  }
+
+Rules:
+- "poster" is only the filename inside src/assets/images/video/.
+- "src" must start with "/videos/" and end with ".mp4".
+- "id" must be unique; it is used as the #anchor from the homepage strip.
+- "format" is required - it is shown in the deliverables list.
+
+The film count, the strip on the homepage and the deliverables stats update
+automatically. Do not invent campaign results or performance numbers.
+
+
+==============================================================================
+ 3. OTHER CONTENT
+==============================================================================
+
+ Services ............................ src/data/services.ts
+ Process steps ....................... src/data/process.ts
+ Client notes ........................ src/data/reviews.ts
+ Navigation, email, social links ..... src/data/site.ts
+ Long-form section copy .............. the relevant file in
+                                       src/components/sections/
+ Design tokens and styles ............ src/styles/global.css
+
+If you add a new service:
+- Add it to src/data/services.ts.
+- Add a matching option to the "What do you need?" select in
+  src/components/sections/Contact.astro so the contact form can prefill it.
+
+Do not invent client testimonials, campaign results or performance statistics.
+Keep the existing disclaimers in place.
+
+
+==============================================================================
+ 4. BEFORE YOU DEPLOY
+==============================================================================
+
+Run these commands from the project folder:
+
+  npm run dev        Preview locally. Usually http://localhost:4321
+  npm run validate   Astro check + ESLint + production build + output tests
+  npm run build      Build the static site into dist/
+
+Deploy the generated dist/ folder using the existing hosting setup.
+Do not edit files inside dist/ directly; always edit src/ and rebuild.
+
+
+==============================================================================
+ 5. TROUBLESHOOTING
+==============================================================================
+
+"The poster is not in src/assets/images/video/"
+  Add the poster there, or paste its full path when the guided command asks.
+
+"Duplicate video id"
+  Every id must be unique. Change the id in videos.json (or morve.ts).
+
+"Unexpected token" or a JSON error
+  Check for a missing comma, a trailing comma, or a missing quote in
+  videos.json. JSON files cannot contain comments.
+
+The page shows old content
+  Stop and restart npm run dev, then hard-refresh the browser.
+
+The video does not play
+  Confirm the file is inside public/videos/, the src starts with "/videos/",
+  the file ends with ".mp4", and the MP4 is a browser-friendly H.264 export.
+
+A command says "command not found"
+  Run the command from the project folder (the folder with package.json).
+  Use Node 22.23.4 or newer. You can also run the script directly:
+    node scripts/new-video.mjs
+
+The guided command does not accept pasted paths
+  Run it in a normal terminal window. If you are in a non-interactive tool,
+  edit src/data/videos.json manually.
+
+
+==============================================================================
+ 6. FINAL CHECKLIST
+==============================================================================
+
+ [ ] MP4 / poster added
+ [ ] Guided command completed OR JSON entry added
+ [ ] Title, description and alt text checked
+ [ ] Video featured first if it should be the homepage lead
+ [ ] npm run dev preview checked on desktop and mobile
+ [ ] npm run validate passes
+ [ ] Deployed
+
+==============================================================================
+ End of guide. The detailed Markdown version is in README.md.
+==============================================================================

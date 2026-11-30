@@ -11,7 +11,8 @@
     "check": "astro check",
     "lint": "eslint .",
     "test": "node --test tests/site.test.mjs",
-    "validate": "npm run check && npm run lint && npm run build && npm run test"
+    "validate": "npm run check && npm run lint && npm run build && npm run test",
+    "new:video": "node scripts/new-video.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",

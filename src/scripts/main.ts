@@ -3,16 +3,14 @@ import { initChrome } from "./modules/chrome";
 import { initContactForm } from "./modules/contact-form";
 import { initFeedback } from "./modules/feedback";
 import { initMagnetic } from "./modules/magnetic";
-import { initPortfolio } from "./modules/portfolio";
-import { initRedesign } from "./modules/redesign";
+import { initFilm } from "./modules/video-modal";
 
 const init = (): void => {
   initChrome();
   initMagnetic();
   initContactForm();
-  initPortfolio();
   initFeedback();
-  initRedesign();
+  initFilm();
 };
 
 onReady(init);

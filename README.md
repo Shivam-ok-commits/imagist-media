@@ -2,9 +2,9 @@
 
 Production website for **Imagist Media**, a creative and social media agency. The repository directory is `KULDEE`; the public brand is Imagist Media.
 
-The original single-page site has been converted into a maintainable Astro application without changing its visual identity. The page content, interactions, project drawer, filters, feedback deck, and contact form are preserved. A dedicated `/video-work` archive was added as a second static route for the studio's video work.
+The site is a maintainable Astro application built around an editorial, blueprint-inspired design system. The page content, client film spotlight, feedback deck, contact form, and dedicated `/video-work` archive are preserved.
 
-A `/redesign` staging route previews a candidate cinematic homepage layout (full-bleed hero, featured project grid, video spotlight with modal player). It is `noindex` and excluded from the sitemap; nothing on the live homepage changes until the layout is promoted.
+The `/redesign` staging route mirrors the current homepage, is `noindex`, and is excluded from the sitemap.
 
 ## Architecture decision
 
@@ -18,7 +18,7 @@ The project therefore uses **Astro 7 with static output** instead of Next.js/Rea
 - Static HTML, CSS, and JS that can be deployed to any static host.
 - A small ESLint/TypeScript check pipeline and a build-output test suite.
 
-No Tailwind layer was added: the existing hand-built CSS design system is the source of truth and is preserved.
+No Tailwind layer was added: the hand-built editorial design system in `src/styles/global.css` is the source of truth.
 
 ## Stack
 
@@ -26,7 +26,7 @@ No Tailwind layer was added: the existing hand-built CSS design system is the so
 | --- | --- |
 | Framework | Astro 7 (static output) |
 | Language | TypeScript, strict Astro config |
-| Styling | Existing CSS design system in `src/styles/global.css` |
+| Styling | Editorial CSS design system in `src/styles/global.css` |
 | Client interactions | Small vanilla TypeScript modules |
 | Images | `astro:assets` (`Image` / `Picture`) + Sharp |
 | Fonts | Self-hosted WOFF2 (Manrope, Playfair Display, Poppins, Parisienne) |
@@ -54,11 +54,13 @@ The development server prints the local URL (normally `http://localhost:4321`).
 | `npm run lint` | Run ESLint |
 | `npm test` | Verify the built output. Run `npm run build` first. |
 | `npm run validate` | Check, lint, build, and test in sequence |
+| `npm run new:video` | Guided prompt to add video work |
 
 ## Project structure
 
 ```text
 KULDEE/
+├── CONTENT-GUIDE.txt        # plain-text content instructions
 ├── public/
 │   ├── fonts/               # self-hosted WOFF2 files
 │   ├── og/                  # social share image
@@ -68,19 +70,20 @@ KULDEE/
 ├── src/
 │   ├── assets/images/       # source images (originals are not deployed directly)
 │   ├── components/
-│   │   ├── layout/          # header, footer, icon sprite, project dialog
-│   │   ├── sections/        # hero, approach, case study, portfolio, feedback, services, about, contact
-│   │   └── ui/              # reusable project card
-│   ├── data/                # site, project, video, service, process and review content
+│   │   ├── layout/          # floating menu, footer, icon sprite
+│   │   ├── pages/           # shared homepage composition
+│   │   └── sections/        # hero, portfolio, process, film, services, about, dossier, feedback, contact
+│   ├── data/                # site data, video and client-work data, services, process and reviews
 │   ├── layouts/             # document shell, metadata, CSP and font preloads
-│   ├── pages/               # /, /redesign (staging preview), /video-work, 404, robots.txt
+│   ├── pages/               # /, /redesign (noindex preview), /video-work, /work/morve, 404, robots.txt
 │   ├── scripts/
 │   │   ├── lib/             # shared DOM/accessibility helpers
-│   │   └── modules/         # chrome, portfolio, feedback, contact form, magnetic CTA
+│   │   └── modules/         # chrome, feedback, contact form, video modal, magnetic CTA
 │   ├── styles/
 │   │   ├── fonts.css        # local @font-face declarations
-│   │   └── global.css       # preserved design system plus native motion refinements
+│   │   └── global.css       # editorial design system and responsive rules
 │   └── types/               # shared content types
+├── scripts/                 # guided content command (new video)
 ├── tests/site.test.mjs      # production-output checks
 ├── astro.config.mjs
 ├── eslint.config.mjs
@@ -91,14 +94,53 @@ KULDEE/
 
 ## Content maintenance
 
-- **Portfolio projects** — `src/data/projects.ts`. Add the image to `src/assets/images/portfolio/`, import it, and add one object with the existing fields. The card grid, modal data, filters, counts, and responsive images update automatically.
-- **Video work** — `src/data/videos.ts`. Put the MP4 files in `public/videos/`, import the poster images from `src/assets/images/video/`, and add or edit an object in the `videos` array. The dedicated `/video-work` page renders every object in order with its player and description below. The current work is vertical, so 9:16 posters and cuts fit the grid best.
+A plain-text version of this guide is available in `CONTENT-GUIDE.txt` at the project root. Keep it open while adding content.
+
+The guided command below asks for the details, copies the files into the right folders if you paste a full path, and appends the entry to `src/data/videos.json`. No TypeScript imports or component edits are needed. You can also edit that JSON file directly.
+
+The Selected Work section now shows only client film work (the MORVÉ spotlight in `src/data/morve.ts`); the generic project grid and its filters have been removed.
+
+### Add video work
+
+**Guided (recommended):**
+
+1. Put the MP4 in `public/videos/` and a 9:16 poster in `src/assets/images/video/` — or paste their full paths when prompted and the script copies them in.
+2. Run `npm run new:video` and answer the prompts.
+3. Choose “yes” when asked whether to feature it first on the homepage.
+4. Preview with `npm run dev`; run `npm run validate` before deploying.
+
+**Manual:** add the MP4 and poster, then one object to `src/data/videos.json`:
+
+```json
+{
+  "id": "atelier-noir-film",
+  "title": "Atelier Noir — Brand Film",
+  "category": "Brand Film",
+  "description": "A short description of the film and what it shows.",
+  "src": "/videos/atelier-noir-film.mp4",
+  "poster": "atelier-noir-film.jpg",
+  "duration": "0:45",
+  "year": "2026"
+}
+```
+
+Notes:
+
+- `src` is the public URL; the MP4 lives in `public/videos/`.
+- `poster` is the filename in `src/assets/images/video/`; Astro optimizes it.
+- `videos[0]` is the featured film on the homepage. The `/video-work` archive lists every entry in order. The guided script can insert the new film first for you.
+- Use vertical 9:16 cuts and posters. Export web-ready MP4s; there is no automatic transcoding.
+- The homepage film section, archive, counts, players, and modal update automatically.
+- The video player uses `preload="none"` with an optimized poster, so clips are only fetched when a visitor presses play.
+
+### Other content
+
 - **Services** — `src/data/services.ts`.
 - **Process steps** — `src/data/process.ts`.
 - **Client notes** — `src/data/reviews.ts`.
 - **Navigation, email, social links** — `src/data/site.ts`.
 - **Long-form section copy** — the relevant component in `src/components/sections/`.
-- **Styles** — `src/styles/global.css`. The original class names and tokens are intentionally preserved. Add new design tokens rather than hard-coded one-off values.
+- **Styles** — `src/styles/global.css`. Use the existing design tokens and utility classes rather than hard-coded one-off values.
 
 Images in `src/assets/images/` are source assets. Astro writes optimized variants to `dist/_astro/`; the full-resolution originals are not served. This keeps source quality available while optimizing the deployed site.
 
@@ -129,8 +171,8 @@ Copy `.env.example` to `.env` for local configuration. Never commit `.env`.
 
 ## Performance notes
 
-- The hero collage is rendered through `Picture` with AVIF + WebP fallback, responsive widths, explicit dimensions, `fetchpriority="high"`, and eager loading. The largest generated hero variant is about 154 KB AVIF (from a 1.8 MB PNG source).
-- Portfolio images are lazy-loaded, width/height-stable WebP variants with responsive `srcset`.
+- The hero eye mark is rendered through `Picture` with AVIF + WebP fallback, responsive widths, explicit dimensions, `fetchpriority="high"`, and eager loading. It is a direct crop of the original brand asset, not a generated replacement.
+- Client film posters are lazy-loaded, width/height-stable WebP variants with responsive `srcset`.
 - Video clips are not fetched on page load: the archive uses `preload="none"` with optimized posters, so a video only loads when the visitor presses play.
 - All fonts are same-origin WOFF2 with `font-display: swap`; only three above-the-fold files are preloaded.
 - The original Google Fonts CDN request, Lenis runtime, and Motion vendor bundle are no longer shipped. Native CSS transitions, IntersectionObserver reveals, and a small magnetic CTA module provide the existing interaction feel.
@@ -141,11 +183,9 @@ Copy `.env.example` to `.env` for local configuration. Never commit `.env`.
 
 - Semantic landmarks, one `h1`, labeled form controls, and visible focus styles are preserved.
 - The mobile navigation uses `inert` on background content and restores focus.
-- The project dialog is a native `<dialog>`; Escape closes it and focus returns to the opening card.
 - The video archive uses native `<video controls>` players with descriptive headings and copy below each video.
-- Portfolio filters expose `aria-pressed`; changes are announced through a live region.
 - The feedback deck supports keyboard arrows, previous/next controls, and live announcements.
-- Reveals, parallax, and magnetic interactions respect `prefers-reduced-motion`; the no-JS fallback keeps revealed content visible.
+- Reveals and magnetic interactions respect `prefers-reduced-motion`; the no-JS fallback keeps revealed content visible.
 - Axe-core smoke testing reports no automated violations. Some contrast checks around gradient/pseudo-element backgrounds are reported as "incomplete" and require manual review.
 
 ## SEO
@@ -185,13 +225,12 @@ The production-output test checks:
 - Images have alt text, dimensions, and lazy loading where appropriate.
 - Internal anchors resolve.
 - All referenced local assets exist in `dist/`.
-- Project drawer JSON is valid and includes every project.
 - Video archive page has one `h1`, native players with posters, and every referenced MP4 and poster exists in `dist/`.
 - The removed placeholder WhatsApp number is not shipped.
 - CSS and JS stay inside their gzip budgets.
 - The 404 page is `noindex` and robots points at the sitemap.
 
-Browser smoke testing was also run manually with Playwright against the production build: desktop/mobile layout, menu, filter, project dialog, feedback controls, service prefill, and form validation. No console errors or page errors were observed.
+Browser smoke testing was also run manually against the production build: desktop/mobile layout, menu, filter, project dialog, film dialog, feedback controls, service prefill, video archive, and 404 page. No horizontal overflow was observed.
 
 ## Deployment
 
@@ -228,7 +267,7 @@ Static output can be deployed, but `public/_headers` and `vercel.json` are ignor
 - There is no CMS, analytics, advertising pixel, or consent-management layer in the original product; none was added.
 - The original "WhatsApp" contact entry used a placeholder number (`+971 50 000 0000`). It was removed rather than shipped as a fake contact channel. Add a real number if required.
 - The case study and portfolio disclaimers remain in place; no campaign-performance metrics are claimed.
-- The video archive renders every entry on one page. For a very large library, add pagination or grouped sections.
+- The video archive renders every entry on one page. For a very large library, add pagination or grouped sections. The homepage film section always features `videos[0]`; reorder the array to change it.
 - Videos are served as supplied from `public/videos/`; there is no automatic transcoding, so export web-ready MP4s before uploading.
 - `SITE_URL` defaults to `https://imagist.media`; set it explicitly for staging or a different production domain.
 

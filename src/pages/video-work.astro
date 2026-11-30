@@ -7,7 +7,7 @@ import { videos } from "../data/videos";
 
 const pad = (value: number) => String(value).padStart(2, "0");
 const videoCount = pad(videos.length);
-const videoLabel = videos.length === 1 ? "video" : "videos";
+const videoLabel = videos.length === 1 ? "film" : "films";
 const year = videos[0]?.year ?? "2026";
 
 const posterUrls = new Map<string, string>();
@@ -30,25 +30,28 @@ for (const video of videos) {
   <Header />
   <main id="main">
     <section class="video-page-hero" aria-labelledby="video-page-title">
-      <div class="shell video-page-inner">
-        <div>
-          <p class="eyebrow">
-            <svg class="icon star" aria-hidden="true"><use href="#i-star" /></svg>
-            Video Work
-          </p>
-          <h1 class="video-page-title" id="video-page-title">Past work in <em>motion.</em></h1>
-        </div>
-
-        <div class="video-page-aside">
-          <p class="video-page-lead">Brand films, showroom reels and event promos. Watch each piece here, with the story behind it below.</p>
-          <div class="video-page-meta">
-            <span>{videoCount} {videoLabel}</span>
-            <span>{year}</span>
-            <a class="video-page-back" href="/#work">
-              Selected projects
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
-            </a>
+      <div class="shell">
+        <header class="section-head reveal">
+          <div class="section-head-top">
+            <p class="eyebrow"><span class="eyebrow-num">03</span> Film Archive</p>
+            <span class="section-meta">{videoCount} {videoLabel} / {year}</span>
           </div>
+          <div class="section-head-main">
+            <h1 class="section-title video-page-title" id="video-page-title">Past work in <em>motion.</em></h1>
+            <p class="section-note">
+              Brand films, showroom reels and event promos. Watch each piece here, with the story
+              behind it below.
+            </p>
+          </div>
+        </header>
+
+        <div class="video-page-meta reveal">
+          <a class="video-page-back" href="/#work">
+            Selected projects
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+          <span>Creative &amp; Social Media Agency</span>
+          <span>Remote-first / Worldwide</span>
         </div>
       </div>
     </section>
