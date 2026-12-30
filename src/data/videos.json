@@ -1,5 +1,25 @@
 [
   {
+    "id": "himalayan-plywood-wall-panels",
+    "title": "Himalayan Plywood — Wall Panel Tour",
+    "category": "Social Media",
+    "description": "A presenter-led walkthrough of Himalayan Plywood's decorative wall panels, from carved patterns to high-gloss finishes.",
+    "src": "/videos/himalayan-plywood-wall-panels.mp4",
+    "poster": "himalayan-plywood-wall-panels.jpg",
+    "duration": "0:23",
+    "year": "2026"
+  },
+  {
+    "id": "ridhman-trader-door-finishes",
+    "title": "Ridhman Trader — Door Finishes",
+    "category": "Brand Film",
+    "description": "A short showroom tour for Ridhman Trader, presenting marble, wooden and matte grey door finishes.",
+    "src": "/videos/ridhman-trader-door-finishes.mp4",
+    "poster": "ridhman-trader-door-finishes.jpg",
+    "duration": "0:25",
+    "year": "2026"
+  },
+  {
     "id": "gala-glitz-events",
     "title": "Gala Glitz Events — Event Planning",
     "category": "Event Promo",

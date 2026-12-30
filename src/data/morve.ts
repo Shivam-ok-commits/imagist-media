@@ -28,6 +28,30 @@ export const morve = {
 // poster in src/assets/images/video/, then reference both here.
 const rawVideos: RawMorveVideo[] = [
   {
+    id: "morve-bridal-glow",
+    title: "MORVÉ — Bridal Glow",
+    category: "Bridal Film",
+    description:
+      "A blush bridal lehenga, mehndi and soft roses — a calm, sunlit portrait of the look.",
+    src: "/videos/morve-bridal-glow.mp4",
+    poster: "morve-bridal-glow.jpg",
+    duration: "0:26",
+    format: "9:16",
+    year: "2026",
+  },
+  {
+    id: "morve-evening-edit",
+    title: "MORVÉ — The Evening Edit",
+    category: "Lookbook Film",
+    description:
+      "An embellished evening gown and an emerald necklace, shot against a dark backdrop.",
+    src: "/videos/morve-evening-edit.mp4",
+    poster: "morve-evening-edit.jpg",
+    duration: "0:34",
+    format: "9:16",
+    year: "2026",
+  },
+  {
     id: "morve-brand-reveal",
     title: "MORVÉ — Brand Reveal",
     category: "Brand Film",

@@ -1,10 +1,24 @@
 ---
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import { morveVideos } from "../../data/morve";
+import { sonyBakers, sonyBakersVideos } from "../../data/sony-bakers";
 
 const pad = (value: number) => String(value).padStart(2, "0");
+const totalFilms = morveVideos.length + sonyBakersVideos.length;
 
 const morvePosterSizes = "(max-width: 700px) 44vw, (max-width: 1100px) 30vw, 180px";
+
+const sonyPosterUrls = new Map<string, string>();
+
+for (const video of sonyBakersVideos) {
+  const poster = await getImage({
+    src: video.poster,
+    width: Math.min(video.poster.width, 720),
+    format: "webp",
+    quality: 78,
+  });
+  sonyPosterUrls.set(video.id, poster.src);
+}
 ---
 
 <section class="section work" id="work" aria-labelledby="portfolio-title">
@@ -12,13 +26,12 @@ const morvePosterSizes = "(max-width: 700px) 44vw, (max-width: 1100px) 30vw, 180
     <header class="section-head reveal">
       <div class="section-head-top">
         <p class="eyebrow"><span class="eyebrow-num">01</span> Selected Work</p>
-        <span class="section-meta">{pad(morveVideos.length)} films / 2026</span>
+        <span class="section-meta">{pad(totalFilms)} films / 2026</span>
       </div>
       <div class="section-head-main">
         <h2 class="section-title" id="portfolio-title">Work that earns <em>attention.</em></h2>
         <p class="section-note">
-          Client film work, cut vertical and made for the feed. Open any film for the full
-          MORVÉ story.
+          Client film work, cut vertical and made for the feed. Open any film to watch it.
         </p>
       </div>
     </header>
@@ -31,7 +44,7 @@ const morvePosterSizes = "(max-width: 700px) 44vw, (max-width: 1100px) 30vw, 180
             <h3 id="pf-client-title">MORVÉ Studio — Client Work</h3>
           </div>
           <p class="pf-block-note">
-            Bridal couture client. Six short films, cut vertical and made for the feed.
+            Bridal couture client. {morveVideos.length} short films, cut vertical and made for the feed.
           </p>
           <span class="pf-count">{pad(morveVideos.length)} films</span>
         </header>
@@ -73,6 +86,52 @@ const morvePosterSizes = "(max-width: 700px) 44vw, (max-width: 1100px) 30vw, 180
             Open the MORVÉ story
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
           </a>
+        </div>
+      </section>
+
+      <section class="portfolio-block sony-panel reveal" aria-labelledby="pf-sony-title">
+        <header class="pf-block-head">
+          <div class="pf-block-title">
+            <span class="pf-num">02</span>
+            <h3 id="pf-sony-title">{sonyBakers.name} — Client Work</h3>
+          </div>
+          <p class="pf-block-note">{sonyBakers.note}</p>
+          <span class="pf-count">
+            {pad(sonyBakersVideos.length)} {sonyBakersVideos.length === 1 ? "film" : "films"}
+          </span>
+        </header>
+
+        <div class="morve-strip">
+          {sonyBakersVideos.map((video) => (
+            <a
+              class="morve-strip-card"
+              href={video.src}
+              data-video-src={video.src}
+              data-video-poster={sonyPosterUrls.get(video.id)}
+              data-video-title={`${sonyBakers.name} — ${video.title}`}
+              aria-label={`Play video: ${sonyBakers.name} — ${video.title}`}
+            >
+              <span class="morve-strip-media">
+                <Image
+                  src={video.poster}
+                  alt={`${sonyBakers.name} — ${video.title}`}
+                  widths={[240, 360]}
+                  sizes={morvePosterSizes}
+                  loading="lazy"
+                  quality={72}
+                />
+                <span class="morve-strip-play" aria-hidden="true">
+                  <svg class="icon icon--fill" viewBox="0 0 24 24">
+                    <path d="M8 5.2 19 12 8 18.8Z" />
+                  </svg>
+                </span>
+              </span>
+              <span class="morve-strip-meta">
+                <span class="morve-strip-title">{video.title}</span>
+                <span class="morve-strip-duration">{video.duration}</span>
+              </span>
+            </a>
+          ))}
         </div>
       </section>
     </div>
